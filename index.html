@@ -391,7 +391,7 @@ async function dbDel(s, id) {
 }
 
 /* ---------- Sincronizzazione online (Supabase): stessi dati su telefono e computer ---------- */
-var APP_VER = 'v46';
+var APP_VER = 'v47';
 var SB = { url: 'https://hscotybcbtvvignhyyzb.supabase.co', key: 'sb_publishable_hud_y8DUmgxrHt5ohdP-ug_1zokOiNr' };
 var SYNC_STORES = ['clienti', 'rilievi', 'foto', 'listini', 'pdf', 'preventivi', 'impostazioni'];
 var syncSt = { busy: false, ts: 0, err: '', again: false }, syncTm = null;
@@ -518,8 +518,10 @@ async function syncNow(manual) {
       var bt = batch; batch = []; size = 0;
       await sendB(bt);
     }
+    var skipBig = [];
     for (var pi = 0; pi < push.length; pi++) {
       var it = push[pi], row;
+      if (!it.del && it.v && Object.keys(it.v).some(function (k) { return it.v[k] instanceof ArrayBuffer && it.v[k].byteLength > 20000000; })) { skipBig.push(it.s + '/' + String(it.v.id).slice(0, 8) + ' ' + Math.round(Object.keys(it.v).reduce(function (m, k) { return Math.max(m, it.v[k] instanceof ArrayBuffer ? it.v[k].byteLength : 0); }, 0) / 1048576) + ' MB'); continue; }
       if (it.del) row = { utente: j.uid, archivio: it.s, id: it.id, contenuto: {}, aggiornato: new Date(it.ts).toISOString(), eliminato: true };
       else row = { utente: j.uid, archivio: it.s, id: it.v.id, contenuto: sbEnc(it.v), aggiornato: new Date(it.ts).toISOString(), eliminato: false };
       var sz = JSON.stringify(row).length;
@@ -546,7 +548,7 @@ async function syncNow(manual) {
     Object.keys(rem).forEach(function (k) { if (!rem[k].del) { var a2 = k.split('|')[0]; remN[a2] = (remN[a2] || 0) + 1; } });
     for (var ci = 0; ci < SYNC_STORES.length; ci++) { var al = await rawAll(SYNC_STORES[ci]); al = al.filter(function (v) { return v && !sbSkip(SYNC_STORES[ci], v.id); }); if (al.length) locN[SYNC_STORES[ci]] = al.length; }
     var sm = function (o) { return Object.keys(o).sort().map(function (k) { return k + ' ' + o[k]; }).join(', ') || 'niente'; };
-    syncSt.info = 'Online: ' + sm(remN) + '. Qui: ' + sm(locN) + '.';
+    syncSt.info = 'Online: ' + sm(remN) + '. Qui: ' + sm(locN) + '.'; if (skipBig.length) syncSt.info += ' Non inviati perché troppo grandi (restano solo su questo dispositivo): ' + skipBig.join(', ') + '.';
     try { syncSt.mx = await sbMax(); } catch (e3) {}
   } catch (e) {
     syncSt.err = e && e.message === 'sessione' ? 'Accesso scaduto: accedi di nuovo.' : (navigator.onLine === false ? 'Senza connessione.' : 'Sincronizzazione non riuscita: ' + (e && e.message ? e.message : 'errore') + '.');
