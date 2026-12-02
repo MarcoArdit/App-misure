@@ -285,9 +285,109 @@ details.pset[open]>summary::after{transform:rotate(90deg)}
 details.pset[open]{padding-bottom:16px}
 .pickcard{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin-top:6px}
 .pickcard .catrow{margin-top:0}
+
+/* ===== Stile v48: menu in basso, Home, mappa, rilievo a schermo intero ===== */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px));pointer-events:none}
+.bnav[hidden]{display:none}
+.bnav .in2{max-width:560px;margin:0 auto;display:flex;gap:2px;padding:6px;border-radius:38px;background:var(--bar);border:1.5px solid var(--line);box-shadow:0 8px 28px rgba(20,30,50,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto}
+.bnav button{flex:1;min-width:0;height:62px;border-radius:32px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:10.5px;font-weight:600;padding:0}
+.bnav button svg{width:24px;height:24px}
+.bnav button[aria-current="page"]{background:var(--track);color:var(--ink)}
+.bnav button[aria-current="page"] svg{color:var(--pri)}
+body.hasnav{padding-bottom:210px}
+body.hasnav .bar{bottom:calc(88px + env(safe-area-inset-bottom,0px));padding-bottom:12px}
+body.hasnav .toast{bottom:calc(170px + env(safe-area-inset-bottom,0px))}
+body.rvmode{overflow:hidden;padding-bottom:0}
+.home .co{padding-top:6px}
+.bigbtn{width:100%;margin-top:18px;display:flex;align-items:center;gap:16px;text-align:left;background:var(--pri);color:var(--pri-ink);border:0;border-radius:28px;padding:20px;box-shadow:0 8px 24px rgba(56,182,255,.35)}
+.bigbtn .pl{width:56px;height:56px;border-radius:28px;background:rgba(255,255,255,.4);display:grid;place-items:center;flex:none}
+.bigbtn .pl svg{width:30px;height:30px}
+.bigbtn b{display:block;font-size:24px;letter-spacing:-.01em}.bigbtn i{font-style:normal;font-size:14px;opacity:.85}
+.alertc{width:100%;margin-top:14px;display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:0;border-radius:22px;padding:16px;box-shadow:var(--shadow);color:var(--ink)}
+.alertc .nb{width:48px;height:48px;border-radius:14px;background:#FBF0DA;color:#B7791F;display:grid;place-items:center;flex:none}
+.alertc .nb svg{width:26px;height:26px}
+:root[data-theme="dark"] .alertc .nb{background:#3A2D12;color:#E5B25D}
+.alertc .tx{flex:1;min-width:0}.alertc b{display:block;font-size:17px}.alertc i{font-style:normal;color:var(--muted);font-size:14px}
+.alertc>svg{width:18px;height:18px;color:var(--muted);flex:none}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 8px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.rc{scroll-snap-align:start;flex:0 0 min(62%,260px);background:var(--surface);border:0;border-radius:20px;padding:14px;box-shadow:var(--shadow);text-align:left;min-width:0;color:var(--ink)}
+.rc .t{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .s{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.rc .g{display:inline-block;margin-top:10px;border-radius:12px;padding:4px 10px;font-size:13px;font-weight:600;background:#E1F3FE;color:#0B6AA2}
+:root[data-theme="dark"] .rc .g{background:#16384D;color:#7CCBFF}
+.themeseg{display:flex;padding:3px;gap:2px;background:var(--track);border-radius:14px;margin-top:8px}
+.themeseg button{flex:1;min-height:44px;border:0;background:transparent;border-radius:11px;font-weight:600;font-size:14px;color:var(--muted)}
+.themeseg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.psumr{display:flex;gap:10px;margin:0 0 14px}.psumr div{flex:1;background:var(--surface);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);min-width:0}
+.psumr span{display:block;color:var(--muted);font-size:13px}.psumr b{font-size:19px;white-space:nowrap}
+.sentbox{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-top:14px}
+.sentbox input{width:22px;height:22px}
+.tag.ok{color:#1F7A44;border-color:#BFE3CC;background:#E1F3E8}.tag.warn{color:#B7791F;border-color:#EBD3A3;background:#FBF0DA}
+/* mappa */
+#mapv{position:fixed;inset:0;z-index:5;background:var(--bg)}
+#mapel{position:absolute;left:0;right:0;top:0;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.mtop{position:absolute;top:0;left:0;right:0;z-index:1100;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-left,0px)) 0 max(14px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.mtop>*{pointer-events:auto}
+.msearch{height:50px;border-radius:25px;background:var(--surface);border:1.5px solid var(--line);padding:0 18px;font-size:16px;box-shadow:var(--shadow);width:100%}
+.mchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.mchips::-webkit-scrollbar{display:none}
+.mchip{flex:none;height:40px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);padding:0 16px;font-weight:600;font-size:14px;box-shadow:var(--shadow)}
+.mchip.on{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.msheet{position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:1100;padding:0 max(14px,env(safe-area-inset-left,0px)) 0 max(14px,env(safe-area-inset-right,0px));display:flex;justify-content:center}
+.msheet .mc{width:100%;max-width:560px;background:var(--surface);border-radius:24px;padding:16px;box-shadow:0 8px 30px rgba(20,30,50,.22)}
+.msheet h3{margin:0;font-size:20px;letter-spacing:-.01em}.msheet .ad{color:var(--muted);font-size:15px;margin-top:2px}
+.msheet .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msheet .acts2{display:flex;gap:10px;margin-top:14px}.msheet .acts2 .btn{flex:1}.msheet .acts2 .btn:first-child{flex:1.6}
+.mcount{position:absolute;left:0;right:0;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;justify-content:center;pointer-events:none}
+.mcount span{pointer-events:auto;background:var(--surface);border-radius:22px;padding:10px 18px;font-weight:600;font-size:14px;box-shadow:var(--shadow);text-align:center}
+.mcount button{border:0;background:none;color:#0B6AA2;font-weight:700;font-size:14px;padding:0 0 0 8px}
+.mlayer{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(124px + env(safe-area-inset-top,0px));z-index:1100;display:flex;flex-direction:column;gap:8px}
+.mlayer button{width:46px;height:46px;border-radius:23px;border:0;background:var(--surface);box-shadow:var(--shadow);font-size:11px;font-weight:700;color:var(--ink)}
+.pinic{background:none;border:0}
+.pinic svg{width:36px;height:44px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transform-origin:50% 100%}
+.pinic.sel svg{transform:scale(1.3)}
+.leaflet-container{font-family:var(--f-body)}
+a.btn{text-decoration:none;color:var(--ink)}
+a.btn.pri{color:var(--pri-ink)}
+main.wrap:first-child{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.ptb{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%}
+.ptb .l span{display:block;font-size:13px;color:var(--muted)}.ptb .l b{font-size:26px;letter-spacing:-.01em}
+.ptb .r{text-align:right;font-size:13px;color:var(--muted);line-height:1.5}
+/* rilievo a schermo intero */
+.rvfull{position:fixed;inset:0;z-index:30;background:#0E1013;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rvfull .stage{border-radius:0;flex:none}
+.rvfull .zoom{right:max(12px,env(safe-area-inset-right,0px));top:50%;bottom:auto;transform:translateY(-70%)}
+.rvfull .zoom button{width:44px;height:44px;border-radius:22px;font-size:16px}
+.rvtop{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-left,0px)) 26px max(14px,env(safe-area-inset-right,0px));background:linear-gradient(rgba(14,16,19,.82),rgba(14,16,19,0));pointer-events:none}
+.rvtop>*{pointer-events:auto}
+.rvbtn{min-width:44px;height:44px;border-radius:22px;border:0;background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;padding:0 16px;flex:none;box-shadow:var(--shadow)}
+.rvbtn.round{padding:0;width:44px}.rvbtn svg{width:22px;height:22px}
+.rvname{flex:1;min-width:0;display:flex;flex-direction:column}
+.rvti{font:inherit;font-size:17px;font-weight:700;color:#fff;background:transparent;border:0;border-bottom:1.5px dashed rgba(255,255,255,.5);padding:2px 0;width:100%;min-width:0;outline:0;text-overflow:ellipsis}
+.rvti:focus{border-bottom-color:#fff}.rvti::placeholder{color:rgba(255,255,255,.65);font-weight:500}
+.rvsub{font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvhint{position:absolute;top:calc(66px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.94);color:#16191D;border-radius:18px;padding:8px 14px;font-size:14px;font-weight:600;max-width:90%;text-align:center;pointer-events:none}
+.rvhint:empty{display:none}
+.rvdock{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));pointer-events:none}
+.rvdock>*{pointer-events:auto}
+.rvfull .pen{margin:0;background:var(--bar);border:1.5px solid var(--line);border-radius:26px;padding:6px 8px;color:var(--ink);max-width:100%}
+.rvfull .pen[hidden]{display:none}
+.rvfull .tools{display:flex;gap:2px;padding:5px;border-radius:32px;background:var(--bar);border:1.5px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);max-width:100%}
+.rvfull .tool{min-width:68px;height:56px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted);padding:0 8px;background:transparent;border:0}
+.rvfull .tool svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rvfull .tool[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);box-shadow:none}
+.rvsheet{width:100%;max-width:640px;background:var(--surface);color:var(--ink);border-radius:26px;box-shadow:0 8px 30px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column;max-height:58vh}
+.rvh{display:flex;align-items:center;gap:12px;padding:12px 16px;width:100%;text-align:left;background:none;border:0;color:var(--ink)}
+.rvht{flex:1;display:flex;flex-direction:column;min-width:0}.rvht b{font-size:17px}.rvht span{color:var(--muted);font-size:13px}
+.rvh svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.rvh[aria-expanded="true"] svg{transform:rotate(180deg)}
+.rvbody{overflow-y:auto;padding:0 16px 16px}
+.rvbody .sec:first-child{margin-top:4px}
+.rvfull .pgbar{margin:0;background:var(--bar);border-radius:22px;padding:4px 8px;color:var(--ink);border:1.5px solid var(--line)}
+.rvfull .pgbar button{min-height:38px}
 </style>
 
 <div id="app"></div>
+<nav id="bnav" class="bnav" aria-label="Menu principale" hidden></nav>
 <div id="layer"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
@@ -324,6 +424,7 @@ function slug(s) {
 }
 function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+(function () { var t = lsGet('rm_tema', ''); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); })();
 
 var toastT;
 function toast(msg, ms) {
@@ -391,7 +492,7 @@ async function dbDel(s, id) {
 }
 
 /* ---------- Sincronizzazione online (Supabase): stessi dati su telefono e computer ---------- */
-var APP_VER = 'v47';
+var APP_VER = 'v48';
 var SB = { url: 'https://hscotybcbtvvignhyyzb.supabase.co', key: 'sb_publishable_hud_y8DUmgxrHt5ohdP-ug_1zokOiNr' };
 var SYNC_STORES = ['clienti', 'rilievi', 'foto', 'listini', 'pdf', 'preventivi', 'impostazioni'];
 var syncSt = { busy: false, ts: 0, err: '', again: false }, syncTm = null;
@@ -561,6 +662,7 @@ async function syncNow(manual) {
 }
 function syncRefresh() {
   if (S.view === 'rilievo' || S.view === 'preventivo') return;
+  if (S.view === 'mappa') { if (MAP.m) mapDraw(false); return; }
   if (S.cliente && !clienteDi(S.cliente.id)) { S.cliente = null; if (S.view === 'cliente') S.view = 'clienti'; }
   try { render(); } catch (e) {}
 }
@@ -841,14 +943,180 @@ var ICON_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 var ICON_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
 function header(title, back, right) {
+  if (!back && !right) return '';
   return '<header class="top"><div class="wrap">' +
     (back ? '<button class="hbtn round" data-act="back" aria-label="Indietro">' + ICON_BACK + '</button>' : '') +
     '<div class="brand' + (back ? '' : ' logo') + '">' + esc(title) + '</div>' + (right || '') +
     '</div></header>';
 }
 
+
+
+/* ---------- Mappa dei lavori ---------- */
+var MAP = { m: null, mk: {}, sel: null, filt: 'tutti', q: '', tile: 'mappa', geoStop: false, busy: false, geoI: 0, geoN: 0, msg: '', lp: null };
+var PIN_C = { prev: '#2F9E56', ril: '#38B6FF' };
+function pinHtml(col) { return '<svg viewBox="0 0 36 44"><path d="M18 43C18 43 3 29 3 17a15 15 0 0 1 30 0c0 12-15 26-15 26z" fill="' + col + '" stroke="#fff" stroke-width="2.5"/><circle cx="18" cy="17" r="5.5" fill="#fff"/></svg>'; }
+function geoOk(c) { return !!(c.geo && !c.geo.x && c.geo.a === String(c.indirizzo || '').trim() && isFinite(c.geo.lat) && isFinite(c.geo.lon)); }
+function geoNeeds(c) { var a = String(c.indirizzo || '').trim(); return !!a && (!c.geo || c.geo.a !== a); }
+function geoFail(c) { var a = String(c.indirizzo || '').trim(); return !!a && !!c.geo && c.geo.a === a && !!c.geo.x; }
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  if (MAP.lp) return MAP.lp;
+  MAP.lp = new Promise(function (res, rej) {
+    var bases = ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/', 'https://unpkg.com/leaflet@1.9.4/dist/'], bi = 0;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = bases[0] + 'leaflet.css'; document.head.appendChild(l);
+    (function next() {
+      var sc = document.createElement('script'); sc.src = bases[bi] + 'leaflet.js';
+      sc.onload = function () { res(); };
+      sc.onerror = function () { sc.remove(); bi++; if (bi < bases.length) next(); else { MAP.lp = null; rej(new Error('leaflet')); } };
+      document.head.appendChild(sc);
+    })();
+  });
+  return MAP.lp;
+}
+function mapStop() {
+  MAP.geoStop = true;
+  if (MAP.m) { try { MAP.m.remove(); } catch (e) {} }
+  MAP.m = null; MAP.mk = {}; MAP.sel = null;
+}
+function viewMappa() {
+  MAP.geoStop = false; MAP.sel = null; MAP.msg = '';
+  app.innerHTML = '<div id="mapv"><div id="mapel"></div>' +
+    '<div class="mtop"><input id="msearch" class="msearch" type="search" placeholder="Cerca cliente o paese" aria-label="Cerca sulla mappa" autocomplete="off" value="' + esc(MAP.q) + '">' +
+    '<div class="mchips" id="mchips">' + [['tutti', 'Tutti'], ['prev', 'Con preventivo'], ['ril', 'Solo rilievo']].map(function (f) { return '<button type="button" class="mchip' + (MAP.filt === f[0] ? ' on' : '') + '" data-mf="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div class="mlayer"><button type="button" id="mlay" aria-label="Cambia tipo di mappa">' + (MAP.tile === 'mappa' ? 'Sat' : 'Mappa') + '</button></div>' +
+    '<div class="mcount" id="mcount"></div><div class="msheet" id="msheet" hidden></div></div>';
+  mapCount();
+  loadLeaflet().then(function () { if (S.view === 'mappa' && $('#mapel') && !MAP.m) mapInit(); }).catch(function () {
+    var v = $('#mapel'); if (!v) return;
+    v.innerHTML = '<div style="padding:150px 28px 0;text-align:center"><h2 style="margin:0 0 8px;font-size:22px">La mappa ha bisogno di internet</h2><p class="muted" style="margin:0 0 18px">Riprova quando hai connessione. I tuoi dati non sono toccati.</p><button class="btn pri" data-act="mapretry">Riprova</button></div>';
+  });
+}
+function mapInit() {
+  var m = L.map('mapel', { zoomControl: false, attributionControl: true }).setView([42.5, 12.5], 5);
+  MAP.m = m;
+  MAP.tl = {
+    mappa: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }),
+    sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Immagini &copy; Esri' })
+  };
+  MAP.tl[MAP.tile].addTo(m);
+  m.on('click', function () { mapSel(null); });
+  mapDraw(true); mapGeoRun();
+}
+function mapList() {
+  var t = norm(MAP.q);
+  return S.clienti.filter(function (c) {
+    if (!geoOk(c)) return false;
+    var np = S.preventivi.filter(function (p) { return p.clienteId === c.id; }).length;
+    if (MAP.filt === 'prev' && !np) return false;
+    if (MAP.filt === 'ril' && np) return false;
+    return !t || norm(c.nome + ' ' + c.indirizzo).indexOf(t) >= 0;
+  });
+}
+function mapDraw(fit) {
+  var m = MAP.m; if (!m) return;
+  Object.keys(MAP.mk).forEach(function (k) { m.removeLayer(MAP.mk[k]); }); MAP.mk = {};
+  var list = mapList(), pts = [];
+  list.forEach(function (c) {
+    var np = S.preventivi.filter(function (p) { return p.clienteId === c.id; }).length;
+    var mk = L.marker([c.geo.lat, c.geo.lon], { icon: L.divIcon({ className: 'pinic' + (MAP.sel === c.id ? ' sel' : ''), html: pinHtml(np ? PIN_C.prev : PIN_C.ril), iconSize: [36, 44], iconAnchor: [18, 44] }), keyboard: false, title: c.nome });
+    mk.on('click', function (ev) { if (ev.originalEvent) L.DomEvent.stopPropagation(ev); mapSel(c.id); });
+    mk.addTo(m); MAP.mk[c.id] = mk; pts.push([c.geo.lat, c.geo.lon]);
+  });
+  if (fit && pts.length) { if (pts.length === 1) m.setView(pts[0], 14); else m.fitBounds(pts, { padding: [70, 70], maxZoom: 15 }); }
+  mapCount();
+}
+function mapSel(id) {
+  MAP.sel = id;
+  Object.keys(MAP.mk).forEach(function (k) { var el = MAP.mk[k]._icon; if (el) el.classList.toggle('sel', k === id); });
+  var sh = $('#msheet'); if (!sh) return;
+  var cn = $('#mcount'); if (cn) cn.hidden = !!id;
+  if (!id) { sh.hidden = true; return; }
+  var c = clienteDi(id); if (!c) { sh.hidden = true; return; }
+  var nr = rilieviDi(c.id).length, np = S.preventivi.filter(function (p) { return p.clienteId === c.id; }).length;
+  sh.hidden = false;
+  sh.innerHTML = '<div class="mc"><h3>' + esc(c.nome) + '</h3><div class="ad">' + esc(c.indirizzo) + '</div>' +
+    '<div class="tags"><span class="tag">' + (nr === 1 ? '1 rilievo' : nr + ' rilievi') + '</span><span class="tag ' + (np ? 'ok' : '') + '">' + (np === 1 ? '1 preventivo' : np ? np + ' preventivi' : 'Nessun preventivo') + '</span>' + (c.telefono ? '<span class="tag">' + esc(c.telefono) + '</span>' : '') + '</div>' +
+    '<div class="acts2"><button class="btn pri" data-mapcli="' + c.id + '">Apri scheda cliente</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.indirizzo) + '">Indicazioni</a></div></div>';
+  if (MAP.m && MAP.mk[id]) { var m = MAP.m, pt = m.latLngToContainerPoint(MAP.mk[id].getLatLng()), sz = m.getSize(); m.panBy([pt.x - sz.x / 2, pt.y - sz.y * 0.3], { animate: true }); }
+}
+function mapCount() {
+  var el = $('#mcount'); if (!el) return;
+  var n = mapList().length, noA = S.clienti.filter(function (c) { return !String(c.indirizzo || '').trim(); }).length, bad = S.clienti.filter(geoFail).length;
+  var t = n === 1 ? '1 cliente sulla mappa' : n + ' clienti sulla mappa';
+  if (MAP.busy) t += ' · cerco le posizioni ' + Math.min(MAP.geoN, MAP.geoI + 1) + '/' + MAP.geoN;
+  else if (MAP.msg) t += ' · ' + MAP.msg;
+  var extra = noA + bad;
+  el.innerHTML = '<span>' + esc(t) + (extra && !MAP.busy ? '<button type="button" data-mapmiss="1">' + extra + (extra === 1 ? ' senza posizione' : ' senza posizione') + '</button>' : '') + '</span>';
+  el.hidden = !!MAP.sel;
+}
+function sheetMapMiss() {
+  var list = S.clienti.filter(function (c) { return !String(c.indirizzo || '').trim() || geoFail(c); });
+  openSheet('<h2 class="sh">Clienti senza posizione</h2><p class="muted" style="margin:6px 0 10px;font-size:14px">Scrivi l\'indirizzo completo (via, numero e comune), per esempio "Via Roma 12, Thiene": la posizione si trova da sola.</p>' +
+    '<div class="group" style="max-height:50vh;overflow:auto">' + list.map(function (c) { return '<button class="row" data-mapcli="' + c.id + '"><div style="min-width:0"><div class="nm">' + esc(c.nome) + '</div><div class="ad">' + (String(c.indirizzo || '').trim() ? esc(c.indirizzo) + ' · non trovato' : 'Indirizzo mancante') + '</div></div>' + ICON_NEXT + '</button>'; }).join('') + '</div>' +
+    '<div class="btnrow"><button class="btn" data-x="close">Chiudi</button></div>');
+}
+async function geocode(addr) {
+  var vb = '', pts = S.clienti.filter(geoOk);
+  if (pts.length) {
+    var la = pts.map(function (c) { return c.geo.lat; }), lo = pts.map(function (c) { return c.geo.lon; });
+    vb = '&viewbox=' + (Math.min.apply(null, lo) - 0.6) + ',' + (Math.max.apply(null, la) + 0.6) + ',' + (Math.max.apply(null, lo) + 0.6) + ',' + (Math.min.apply(null, la) - 0.6);
+  }
+  var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=it&accept-language=it' + vb + '&q=' + encodeURIComponent(addr), { headers: { 'Accept': 'application/json' } });
+  if (!r.ok) throw new Error('geo ' + r.status);
+  var j = await r.json();
+  return j && j[0] ? { lat: +j[0].lat, lon: +j[0].lon } : null;
+}
+async function mapGeoRun() {
+  var todo = S.clienti.filter(geoNeeds);
+  if (!todo.length || MAP.busy) { mapCount(); return; }
+  if (navigator.onLine === false) { MAP.msg = 'senza internet non trovo le posizioni nuove'; mapCount(); return; }
+  MAP.busy = true; MAP.geoN = todo.length; MAP.msg = '';
+  var found = 0;
+  for (var i = 0; i < todo.length; i++) {
+    if (MAP.geoStop || S.view !== 'mappa') break;
+    var c = todo[i]; MAP.geoI = i; mapCount();
+    try {
+      var a = String(c.indirizzo).trim(), g = await geocode(a);
+      c.geo = g ? { a: a, lat: g.lat, lon: g.lon } : { a: a, x: 1 };
+      await dbPut('clienti', c);
+      if (g) { found++; if (MAP.m) mapDraw(false); }
+    } catch (e) { MAP.msg = 'non riesco a cercare le posizioni ora'; break; }
+    await new Promise(function (r) { setTimeout(r, 1100); });
+  }
+  MAP.busy = false;
+  if (S.view === 'mappa' && MAP.m) { mapDraw(found > 0 && !MAP.sel); }
+}
+
+/* ---------- Menu in basso ---------- */
+var NAV_ICO = {
+  clienti: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  preventivi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
+  mappa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  impostazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>'
+};
+var NAV_TABS = [['clienti', 'Clienti'], ['preventivi', 'Preventivi'], ['home', 'Home'], ['mappa', 'Mappa'], ['impostazioni', 'Impostazioni']];
+var NAV_OF = { home: 'home', clienti: 'clienti', cliente: 'clienti', preventivi: 'preventivi', mappa: 'mappa', impostazioni: 'impostazioni', listini: 'impostazioni', catalogo: 'impostazioni', catcat: 'impostazioni', catprod: 'impostazioni', codici: 'impostazioni', codcart: 'impostazioni' };
+function updateNav() {
+  var nv = $('#bnav'), cur = NAV_OF[S.view];
+  document.body.classList.toggle('hasnav', !!cur);
+  document.body.classList.toggle('rvmode', S.view === 'rilievo');
+  if (!cur) { nv.hidden = true; return; }
+  if (!nv.firstChild) nv.innerHTML = '<div class="in2">' + NAV_TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '">' + NAV_ICO[t[0]] + t[1] + '</button>'; }).join('') + '</div>';
+  nv.hidden = false;
+  Array.prototype.forEach.call(nv.querySelectorAll('button'), function (b) { if (b.dataset.tab === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+}
+$('#bnav').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-tab]'); if (!b) return;
+  var t = b.dataset.tab;
+  if (NAV_OF[S.view] === t && S.view === t) { window.scrollTo(0, 0); return; }
+  S.view = t; S.search = ''; S.cartella = null; S.cliente = null; render();
+});
+
 function render() {
   cleanupEditor();
+  if (S.view !== 'mappa') mapStop();
   if (S.view === 'home') viewHome();
   else if (S.view === 'clienti') viewClienti();
   else if (S.view === 'listini') viewListini();
@@ -862,7 +1130,10 @@ function render() {
   else if (S.view === 'preventivi') viewPreventivi();
   else if (S.view === 'preventivo') viewPreventivo();
   else if (S.view === 'cliente') viewCliente();
+  else if (S.view === 'impostazioni') viewImpostazioni();
+  else if (S.view === 'mappa') viewMappa();
   else viewRilievo();
+  updateNav();
   window.scrollTo(0, 0);
 }
 
@@ -1041,22 +1312,24 @@ function viewCliente() {
 
 /* Editor del rilievo */
 var HINTS = {
-  quota: 'Trascina da un punto all\'altro, poi scrivi la misura. Tocca un particolare per aprirlo.',
-  nota: 'Tocca la foto per aggiungere una nota. Con due dita ingrandisci e sposti la foto.',
-  sel: 'Tocca una quota per modificarla, trascina i punti per correggerla. Trascina i particolari per spostarli, il punto in basso a destra li ridimensiona.',
-  pan: 'Trascina per spostare la foto. Pizzica con due dita, usa + e − o la rotella per ingrandire.',
-  crop: 'Trascina sulla foto per selezionare la zona da ingrandire. Tocca uno strumento per annullare.',
-  penna: 'Disegna e scrivi con il dito o con la penna. Se a fine tratto tieni fermo, una linea diventa dritta e un rettangolo preciso. Con due dita ingrandisci e sposti la vista.',
-  gomma: 'Passa sopra un tratto per cancellarlo. Quote e note non vengono toccate.'
+  quota: 'Tocca il primo punto e poi il secondo, oppure trascina da uno all\'altro',
+  nota: 'Tocca la foto per scrivere una nota',
+  sel: 'Mano: sposta e ingrandisci la foto. Tocca una quota o una nota per modificarla, trascina per spostarla',
+  pan: 'Trascina per spostare la foto, pizzica con due dita per ingrandire',
+  crop: 'Trascina sulla foto per selezionare la zona da ingrandire',
+  penna: 'Disegna con il dito. Se a fine tratto tieni fermo, la linea diventa dritta',
+  gomma: 'Passa sopra un tratto per cancellarlo'
 };
 /* Dentro un particolare non ci sono altri particolari: suggerimenti senza quel riferimento. */
 var HINTS_IN = {
-  quota: 'Trascina da un punto all\'altro, poi scrivi la misura. Con due dita ingrandisci e sposti la foto.',
-  sel: 'Tocca una quota per modificarla, trascina i punti per correggerla. Trascina sul vuoto per spostare la foto.'
+  quota: 'Tocca il primo punto e poi il secondo, oppure trascina da uno all\'altro',
+  sel: 'Mano: sposta e ingrandisci la foto. Tocca una quota per modificarla, trascina per spostarla'
 };
+var hintT = null;
+function hintSet(t) { var h = $('#hint'); if (!h) return; h.textContent = t || ''; clearTimeout(hintT); if (t) hintT = setTimeout(function () { var h2 = $('#hint'); if (h2 && !S.pend) h2.textContent = ''; }, 6000); }
 function qlistHtml() {
   var r = S.ril, h = '';
-  if (!r.quote.length && !r.note.length) h = '<p class="muted">Nessuna quota. Scegli Quota e trascina sulla foto.</p>';
+  if (!r.quote.length && !r.note.length) h = '<p class="muted">Nessuna quota. Scegli Quota e tocca due punti sulla foto.</p>';
   r.quote.forEach(function (q) {
     h += '<button class="qrow' + (q.id === S.selId ? ' on' : '') + '" data-qid="' + q.id + '"><span><i class="sw" style="background:' + qColor(q.label) + '"></i>' + esc(q.label) + '</span><span class="mono">' + esc(fmtVal(q)) + '</span></button>';
   });
@@ -1074,6 +1347,7 @@ function ilistHtml() {
   return h + '<button class="btn block" style="margin-top:10px" data-act="addins">Aggiungi particolare</button>';
 }
 function updateSide() {
+  var rc = $('#rvcnt'); if (rc && S.ril) rc.textContent = 'Quote ' + S.ril.quote.length + (S.ril.note.length ? ' · Note ' + S.ril.note.length : '');
   var el = $('#qlist'); if (el) el.innerHTML = qlistHtml();
   var il = $('#ilist'); if (il) il.innerHTML = ilistHtml();
 }
@@ -1109,10 +1383,16 @@ function pagGo(t) {
   var b = $('#pgbar'); if (b) b.outerHTML = pagBarHtml(r);
   centerView(); clampView(); updateZoomUi(); updateSide(); redraw(); queueSave();
 }
+var TOOL_ICO = {
+  quota: '<svg viewBox="0 0 24 24"><path d="M3 12h18M3 8v8M21 8v8"/></svg>',
+  nota: '<svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/></svg>',
+  penna: '<svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>',
+  sel: '<svg viewBox="0 0 24 24"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.5-1.5L8 14"/></svg>'
+};
 function viewRilievo() {
   var r = S.ril, isIns = !!S.parent, d = r.dettagli || {};
   var big = r.tipo === 'lavagna' && !isIns;
-  var rightBtn = isIns ? '' : (big ? '<button class="hbtn" data-act="gosec">Dettagli</button>' : '') + '<button class="hbtn" data-act="export">Esporta</button>';
+  S.pend = null;
   var side;
   if (isIns) {
     side = '<h2 class="sec">Quote</h2><div id="qlist"></div>' +
@@ -1135,24 +1415,33 @@ function viewRilievo() {
       '<div class="acts"><button class="btn pri block" data-act="prevfromril">Crea preventivo da questo rilievo</button><button class="btn block" data-act="export">Esporta il rilievo in PDF</button>' +
       '<button class="btn danger block" data-act="delril">Elimina rilievo</button></div>';
   }
-  app.innerHTML = header(r.titolo, true, rightBtn) +
-    '<main class="wrap' + (big ? ' wide' : '') + '"><div class="editor"><section>' +
-    '<div class="tools" role="group" aria-label="Strumento">' +
-    '<button class="tool" data-mode="quota">Quota</button><button class="tool" data-mode="nota">Nota</button><button class="tool" data-mode="penna">Penna</button><button class="tool" data-mode="sel">Sposta</button>' + (r.inf && !isIns ? '<button class="tool" data-mode="pan">Mano</button>' : '') + '</div>' +
-    '<div class="pen" id="pen" hidden>' + penHtml() + '</div>' + (big && r.pagine ? pagBarHtml(r) : '') +
-    '<p class="hint" id="hint"></p>' +
-    '<div class="stage" id="stage" style="max-width:' + (big ? 'min(100%,calc((100vh - 170px) * ' + (r.w / r.h).toFixed(4) + '));max-width:min(100%,calc((100dvh - 170px) * ' + (r.w / r.h).toFixed(4) + '))' : 'min(100%,calc(72vh * ' + (r.w / r.h).toFixed(4) + '))') + '">' +
+  var cl = !isIns && clienteDi(r.clienteId), ratio = (r.w / r.h).toFixed(4);
+  app.innerHTML = '<div class="rvfull">' +
+    '<div class="stage" id="stage" style="width:min(100vw,calc(100vh * ' + ratio + '));width:min(100vw,calc(100dvh * ' + ratio + '))">' +
     '<canvas id="cv" style="aspect-ratio:' + r.w + '/' + r.h + '"></canvas>' +
     '<div class="loupe" id="loupe" hidden><canvas width="120" height="120"></canvas></div>' +
     '<div class="zoom"><button data-act="zin" aria-label="Ingrandisci">+</button><button data-act="zout" aria-label="Riduci">−</button>' +
     '<button id="zreset" data-act="zreset" aria-label="Zoom originale">1×</button></div></div>' +
-    '</section><section class="side" id="sec2">' + (big ? '<button class="btn block" style="margin-bottom:18px" data-act="gotop">\u2191 Torna alla lavagna</button>' : '') + side + '</section></div></main>';
+    '<div class="rvtop"><button class="rvbtn round" data-act="back" aria-label="Indietro">' + ICON_BACK + '</button>' +
+    '<div class="rvname">' + (isIns ? '<b style="font-size:17px">' + esc(r.titolo) + '</b>' : '<input class="rvti" id="r-titolo" data-t="1" value="' + esc(r.titolo) + '" placeholder="Scrivi il nome del rilievo" aria-label="Nome del rilievo" autocomplete="off" maxlength="80">') +
+    '<span class="rvsub">' + (isIns ? 'Particolare' : (cl ? esc(cl.nome) : '')) + '</span></div>' +
+    (isIns ? '' : '<button class="rvbtn" data-act="export">Esporta</button>') + '</div>' +
+    '<div class="rvhint" id="hint"></div>' +
+    '<div class="rvdock">' +
+    (big && r.pagine ? pagBarHtml(r) : '') +
+    '<div class="pen" id="pen" hidden>' + penHtml() + '</div>' +
+    '<div class="tools" role="group" aria-label="Strumento">' +
+    [['quota', 'Quota'], ['nota', 'Nota'], ['penna', 'Penna'], ['sel', 'Mano']].map(function (t) { return '<button class="tool" data-mode="' + t[0] + '">' + TOOL_ICO[t[0]] + t[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="rvsheet" id="sec2"><button class="rvh" data-act="rvsheet" id="rvh" aria-expanded="false"><span class="rvht"><b id="rvcnt">Quote</b><span>' + (isIns ? 'Quote e nome del particolare' : 'Dettagli, preventivo ed esportazione') + '</span></span>' +
+    '<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><div class="rvbody" id="rvbody" hidden>' + side + '</div></div>' +
+    '</div></div>';
   setMode(S.mode, true);
   updateSide();
   var cv = $('#cv');
   bindCanvas(cv);
   if (window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(cv); }
   fit();
+  hintSet((S.parent && HINTS_IN[S.mode]) || HINTS[S.mode]);
 }
 function cleanupEditor() {
   if (ro) { ro.disconnect(); ro = null; }
@@ -1162,8 +1451,9 @@ function setMode(m, silent) {
   S.mode = m; S.cropTemp = null;
   document.querySelectorAll('.tool').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
   S.stroke = null;
+  S.pend = null;
   var pn = $('#pen'); if (pn) pn.hidden = m !== 'penna';
-  var h = $('#hint'); if (h) h.textContent = (S.parent && HINTS_IN[m]) || HINTS[m];
+  if (!silent) hintSet((S.parent && HINTS_IN[m]) || HINTS[m]);
   if (!silent) redraw();
 }
 function fit() {
@@ -1187,6 +1477,9 @@ function redraw() {
   if (S.temp) quote.push(S.temp);
   /* Con lo zoom linee e testi restano della stessa grandezza sullo schermo. */
   draw(ctx, view.W, view.H, S.img, { quote: quote, note: S.ril.note, insets: S.ril.insets, tratti: S.stroke ? (S.ril.tratti || []).concat([S.stroke]) : S.ril.tratti }, { inf: isInf() ? { z: Z.z, ox: Z.ox, oy: Z.oy, vw: view.W, vh: view.H } : null, u: 1 / Z.z, selId: S.selId, handles: S.mode === 'sel' });
+  if (S.pend && S.mode === 'quota') {
+    var kp = 1 / Z.z; ctx.save(); ctx.fillStyle = '#38B6FF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3 * kp; ctx.beginPath(); ctx.arc(S.pend.x * view.W, S.pend.y * view.H, 9 * kp, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+  }
   var c = S.cropTemp;
   if (c) {
     var k = 1 / Z.z;
@@ -1371,8 +1664,8 @@ function bindCanvas(cv) {
       drag = { type: 'erase', sp: p, changed: false };
       if (eraseAt(p)) drag.changed = true;
     } else if (S.mode === 'quota') {
-      S.temp = { id: 'tmp', x1: p.x, y1: p.y, x2: p.x, y2: p.y, label: '', value: '', unit: S.unit };
-      drag = { type: 'new', sp: p };
+      if (S.pend) { S.temp = { id: 'tmp', x1: S.pend.x, y1: S.pend.y, x2: p.x, y2: p.y, label: '', value: '', unit: S.unit }; drag = { type: 'new', sp: p, two: true }; }
+      else { S.temp = { id: 'tmp', x1: p.x, y1: p.y, x2: p.x, y2: p.y, label: '', value: '', unit: S.unit }; drag = { type: 'new', sp: p }; }
       S.selId = null;
     } else if (S.mode === 'nota') {
       var n = hitNota(p);
@@ -1468,7 +1761,13 @@ function bindCanvas(cv) {
     if (d.type === 'erase') { if (d.changed) queueSave(); redraw(); return; }
     if (d.type === 'new') {
       var t = S.temp, len = Math.hypot((t.x2 - t.x1) * view.W, (t.y2 - t.y1) * view.H) * Z.z;
-      if (len < 18) { S.temp = null; redraw(); return; }
+      if (len < 18) {
+        S.temp = null;
+        if (d.two) { S.pend = null; hintSet(HINTS.quota); }
+        else { S.pend = { x: t.x1, y: t.y1 }; hintSet('Ora tocca il secondo punto'); }
+        redraw(); return;
+      }
+      S.pend = null; hintSet('');
       var horiz = Math.abs(t.x2 - t.x1) * view.W >= Math.abs(t.y2 - t.y1) * view.H;
       t.label = horiz ? 'Larghezza' : 'Altezza';
       sheetQuota(t, true);
@@ -1636,6 +1935,7 @@ layer.addEventListener('click', function (e) {
   if (e.target.id === 'ov' || e.target.closest('[data-x="close"]')) closeSheet();
 });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && layer.firstChild) closeSheet(); });
+layer.addEventListener('click', function (e) { var b = e.target.closest('[data-mapcli]'); if (!b) return; var mc = clienteDi(b.dataset.mapcli); if (mc) { closeSheet(true); S.cliente = mc; S.view = 'cliente'; render(); } });
 
 function twoTap(btn, label, fn) {
   var armed = false, t;
@@ -1720,7 +2020,7 @@ function sheetNota(n, isNew) {
 
 /* Cliente */
 function sheetCliente(c) {
-  var isNew = !c;
+  var isNew = !c, chain = !!S.afterCli; S.afterCli = false;
   c = c || { id: uid(), nome: '', telefono: '', email: '', cf: '', indirizzo: '', note: '', creatoIl: Date.now(), cartellaId: S.cartella || '' };
   openSheet('<h2 class="sh">' + (isNew ? 'Nuovo cliente' : 'Modifica cliente') + '</h2>' +
     '<label class="lb" for="c-nome">Nome o ragione sociale</label><input id="c-nome" class="in" value="' + esc(c.nome) + '" autocomplete="off">' +
@@ -1744,6 +2044,7 @@ function sheetCliente(c) {
       closeSheet(true);
       if (isNew) { S.cliente = c; S.view = 'cliente'; }
       render();
+      if (isNew && chain) sheetNewRil();
     });
     var del = $('#c-del', sh);
     if (del) twoTap(del, 'Tocca di nuovo: elimina anche i rilievi', async function () {
@@ -1761,7 +2062,7 @@ function sheetCliente(c) {
 /* Nuovo rilievo */
 function lavagnaCanvas() {
   /* stessa forma dell'area disponibile sullo schermo: la lavagna la riempie */
-  var aw = Math.max(240, window.innerWidth - 16), ah = Math.max(240, window.innerHeight - 170);
+  var aw = Math.max(240, window.innerWidth), ah = Math.max(240, window.innerHeight);
   var ar = clamp(aw / ah, 0.45, 2.4), W, H;
   if (ar >= 1) { W = 2000; H = Math.round(2000 / ar); } else { H = 2000; W = Math.round(2000 * ar); }
   var c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -1837,7 +2138,7 @@ function sheetNewRil() {
     '<div class="pickrow"><label class="btn pri" style="cursor:pointer">Scatta foto<input id="f-cam" type="file" accept="image/*" capture="environment" hidden></label>' +
     '<label class="btn" style="cursor:pointer">Dalla galleria<input id="f-gal" type="file" accept="image/*" hidden></label></div>' +
     '<div class="lb" style="margin-top:20px">Oppure, se non puoi fare foto</div>' +
-    '<div class="btnrow" style="margin-top:0"><button class="btn block" id="n-lav" type="button">Apri lavagna a schermo intero</button></div>' + +
+    '<div class="btnrow" style="margin-top:0"><button class="btn block" id="n-lav" type="button">Apri lavagna a schermo intero</button></div>' +
     '<p class="muted" style="margin:8px 0 0;font-size:13px">La lavagna prende la forma dello schermo: ruota il dispositivo prima di aprirla se la vuoi in orizzontale.</p>' +
     '<div class="btnrow"><button class="btn" data-x="close">Annulla</button></div>', function (sh) {
     var st = { sel: S.prodotti.indexOf(S.ultimoProd) >= 0 ? S.prodotti.indexOf(S.ultimoProd) : (S.prodotti.length ? 0 : -1), edit: -1, armed: -1 };
@@ -2152,7 +2453,7 @@ var ICON_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 var ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 19.7 4 20.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5.7 1.5 1.5z"/><path d="M4 5.5v15M20 5.5v15"/></svg>';
 var ICON_SHEETPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-5"/><path d="M13 3l4 4h-3a1 1 0 0 1-1-1z"/><path d="M8.5 11h3M8.5 14.5h2"/><path d="M20.3 6.7a1.4 1.4 0 0 1 0 2L14 15l-2.8.8.8-2.8 6.3-6.3a1.4 1.4 0 0 1 2 0z"/></svg>';
 var ICON_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l7.6 7.6a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0l-7.6-7.6a1 1 0 0 1-.3-.7z"/><circle cx="8.2" cy="8.2" r="1.3"/></svg>';
-var TILE_ICON = { clienti: ICON_USER, listini: ICON_BOOK, codici: ICON_TAG, preventivi: ICON_SHEETPEN };
+var TILE_ICON = { clienti: ICON_USER, listini: ICON_BOOK, codici: ICON_TAG, preventivi: ICON_SHEETPEN, azienda: ICON_USER };
 /* sfondo della home: strumenti di misura appena visibili */
 var HOME_BG = '<div class="homebg" aria-hidden="true"><svg viewBox="0 0 400 820" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
   /* metro rigido in alto a destra */
@@ -2172,8 +2473,8 @@ function tile(nav, title, sub) {
   return '<button class="tile" data-nav="' + nav + '"><span class="ti">' + (TILE_ICON[nav] || ICON_FOLDER) + '</span><span class="tt"><b>' + title + '</b><i>' + sub + '</i></span>' + ICON_NEXT + '</button>';
 }
 /* Titolo e "dati personali" della schermata principale: li sceglie ogni azienda */
-function homeTitolo() { return (S.home.titolo || '').trim() || 'Cartelle'; }
-function homeDati() { return S.home.dati === undefined ? 'Dati personali' : S.home.dati; }
+function homeTitolo() { return (S.home.titolo || '').trim() || 'Rilievo Misure'; }
+function homeDati() { return S.home.dati === undefined ? '' : S.home.dati; }
 function aziendaTesto() {
   var a = lsGet('rm_azienda', '');
   if (a.trim()) return a;
@@ -2210,31 +2511,64 @@ function sheetHome() {
     setTimeout(function () { var i = $('#h-t', sh); i.focus(); i.select(); }, 60);
   });
 }
+function unsentN() { return S.preventivi.filter(function (p) { return !p.inviatoIl; }).length; }
+var ICON_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+var ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 function viewHome() {
-  app.innerHTML = HOME_BG + header('Rilievo Misure', false, '') +
-    '<main class="wrap">' +
+  var n = unsentN(), rec = S.clienti.slice().sort(function (a, b) { return (b.aggiornatoIl || b.creatoIl || 0) - (a.aggiornatoIl || a.creatoIl || 0); }).slice(0, 8);
+  app.innerHTML = '<main class="wrap home">' +
     (memMode ? '<div class="banner">Il salvataggio su questo dispositivo non è disponibile: i dati si perdono alla chiusura della pagina.</div>' : '') +
-    (S.home.logo ? '<img class="logo-h" src="' + S.home.logo + '" alt="Logo">' : '') +
-    '<div class="hrow"><h1 class="h">' + esc(homeTitolo()) + '</h1><button class="pe-sm" data-act="edithome" aria-label="Modifica titolo e dati">' + ICON_PEN + '</button></div>' +
-    (homeDati() ? '<p class="sub dati" data-act="edithome">' + esc(homeDati()) + '</p>' : '<p class="sub"></p>') +
-    '<div class="tiles">' +
-    tile('clienti', 'Clienti', plural(S.clienti.length, 'cliente', 'clienti') + ' · ' + plural(S.rilievi.length, 'rilievo', 'rilievi')) +
+    '<div class="co">' + (S.home.logo ? '<img class="logo-h" src="' + S.home.logo + '" alt="Logo">' : '') +
+    '<h1 class="h">' + esc(homeTitolo()) + '</h1>' + (homeDati() ? '<p class="sub dati" style="cursor:default;margin-bottom:0">' + esc(homeDati()) + '</p>' : '') + '</div>' +
+    '<button class="bigbtn" data-act="homenewril"><span class="pl">' + ICON_PLUS + '</span><span><b>Nuovo rilievo</b><i>Scegli il cliente o creane uno nuovo</i></span></button>' +
+    (n ? '<button class="alertc" data-nav="preventivi"><span class="nb">' + ICON_DOC + '</span><span class="tx"><b>' + (n === 1 ? '1 preventivo non ancora inviato' : n + ' preventivi non ancora inviati') + '</b><i>Aprili e controlla quelli da mandare.</i></span>' + ICON_NEXT + '</button>' : '') +
+    (rec.length ? '<h2 class="sec" style="margin-top:26px">Ultimi clienti</h2><div class="hs">' + rec.map(function (c) {
+      var k = rilieviDi(c.id).length;
+      return '<button class="rc" data-cid="' + c.id + '"><div class="t">' + esc(c.nome) + '</div><div class="s">' + esc(c.indirizzo || c.telefono || ' ') + '</div><span class="g">' + (k === 1 ? '1 rilievo' : k + ' rilievi') + '</span></button>';
+    }).join('') + '</div>' : '<div class="empty"><h2>Ancora nessun cliente</h2><p>Tocca "Nuovo rilievo": crei il cliente, scatti la foto e scrivi le quote.</p></div>') +
+    '</main>';
+}
+function sheetPickCliente() {
+  openSheet('<h2 class="sh">Nuovo rilievo</h2>' +
+    '<button class="btn pri block" id="pk-new" style="margin-top:14px">+ Nuovo cliente</button>' +
+    (S.clienti.length ? '<div class="lb">Oppure scegli un cliente</div><input id="pk-q" class="in" placeholder="Cerca cliente" autocomplete="off"><div id="pk-l" class="group" style="margin-top:10px;max-height:44vh;overflow:auto"></div>' : '') +
+    '<div class="btnrow"><button class="btn" data-x="close">Annulla</button></div>', function (sh) {
+    $('#pk-new', sh).addEventListener('click', function () { closeSheet(true); S.afterCli = true; sheetCliente(null); });
+    var q = $('#pk-q', sh), l = $('#pk-l', sh); if (!q) return;
+    function fill() {
+      var t = norm(q.value), r = S.clienti.filter(function (c) { return !t || norm(c.nome + ' ' + (c.indirizzo || '')).indexOf(t) >= 0; }).sort(function (a, b) { return (b.aggiornatoIl || b.creatoIl || 0) - (a.aggiornatoIl || a.creatoIl || 0); });
+      l.innerHTML = r.slice(0, 40).map(function (c) { return '<button class="row" data-pk="' + c.id + '"><div style="min-width:0"><div class="nm">' + esc(c.nome) + '</div><div class="ad">' + esc(c.indirizzo || c.telefono || '') + '</div></div>' + ICON_NEXT + '</button>'; }).join('') || '<p class="muted" style="padding:14px;margin:0">Nessun cliente trovato.</p>';
+    }
+    fill(); q.addEventListener('input', fill);
+    l.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pk]'); if (!b) return;
+      var c = S.clienti.filter(function (x) { return x.id === b.dataset.pk; })[0]; if (!c) return;
+      closeSheet(true); S.cliente = c; S.view = 'cliente'; render(); sheetNewRil();
+    });
+  });
+}
+function viewImpostazioni() {
+  var tm = lsGet('rm_tema', '');
+  app.innerHTML = '<main class="wrap"><h1 class="h">Impostazioni</h1><p class="sub">Listini, catalogo, codici e dati dell\'azienda</p>' +
+    '<div class="tiles" style="margin-top:0">' +
     tile('listini', 'Listini', plural(S.listini.length, 'listino', 'listini') + ' dei fornitori') +
-    tile('codici', 'Codici', plural(S.cod.codici.length, 'codice', 'codici') + ' · ' + plural(S.cod.cartelle.length, 'cartella', 'cartelle')) +
     tile('catalogo', 'Catalogo', plural((S.catalogo || []).length, 'modello', 'modelli') + ' con prezzi') +
-    tile('preventivi', 'Preventivi', plural(S.preventivi.length, 'preventivo', 'preventivi')) +
+    tile('codici', 'Codici', plural(S.cod.codici.length, 'codice', 'codici') + ' · ' + plural(S.cod.cartelle.length, 'cartella', 'cartelle')) +
+    tile('azienda', 'Dati dell\'azienda', 'Titolo, logo e dati che compaiono nella Home') +
     '</div>' +
+    '<h2 class="sec">Aspetto</h2><div class="themeseg" id="tseg">' + [['', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(function (t) { return '<button type="button" data-theme-set="' + t[0] + '" class="' + (tm === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' +
     '<div class="note-box" style="margin-bottom:12px"><strong>Telefono e computer.</strong><div id="sync-st" style="margin-top:8px">' + syncHtml() + '</div></div>' +
-    '<div class="note-box"><strong>Dove sono i dati.</strong> Clienti, foto, listini e preventivi restano in questo browser, su questo dispositivo' + (sbSess() ? ' e, con l\'accesso, anche online nel tuo account. ' : '. Senza accesso, telefono e tablet hanno archivi separati. ') + 'Fai un backup ogni tanto: se i dati vengono cancellati (dal browser o dal telefono), il backup è l\'unico modo per recuperarli.' +
+    '<div class="note-box"><strong>Dove sono i dati.</strong> Clienti, foto, listini e preventivi restano in questo browser, su questo dispositivo' + (sbSess() ? ' e, con l\'accesso, anche online nel tuo account. ' : '. Senza accesso, telefono e tablet hanno ciascuno i propri dati. ') + 'Fai ogni tanto un backup.' +
     '<p class="muted" style="font-size:13px;margin:8px 0 0">' + (S.backupTs ? 'Ultimo backup: ' + fmtDate(S.backupTs) + '. ' : 'Nessun backup fatto. ') + '</p>' +
     '<div class="btnrow"><button class="btn" data-act="backup">Salva backup</button>' +
     '<label class="btn" style="cursor:pointer">Ripristina backup<input id="restore" type="file" accept=".json,application/json" hidden></label></div></div>' +
+    '<p class="muted" style="font-size:12.5px;margin:18px 0 0">Versione ' + APP_VER + '</p>' +
     '</main>';
 }
 function viewClienti() {
   var cart = S.cartella ? cartellaDi(S.cartella) : null;
   if (S.cartella && !cart) { S.cartella = null; }
-  app.innerHTML = header(cart ? cart.nome : 'Clienti', true, cart ? '<button class="hbtn" data-act="editcartella">Modifica</button>' : '') +
+  app.innerHTML = header(cart ? cart.nome : 'Clienti', !!cart, cart ? '<button class="hbtn" data-act="editcartella">Modifica</button>' : '') +
     '<main class="wrap">' +
     '<h1 class="h">' + esc(cart ? cart.nome : 'Clienti') + '</h1><p class="sub">' + (cart ? plural(nClientiIn(cart.id), 'cliente', 'clienti') + ' in questa cartella' : plural(S.clienti.length, 'cliente', 'clienti') + (S.cartelle.length ? ' · ' + plural(S.cartelle.length, 'cartella', 'cartelle') : '')) + '</p>' +
     (S.clienti.length ? filtriUi('clienti') : '') +
@@ -2768,14 +3102,14 @@ function prevRowsHtml() {
   return listaGruppi(applicaFiltri(itemsPreventivi(), f), function (it) {
     var p = it.o, c = clienteDi(p.clienteId);
     return '<button class="row" data-pid="' + p.id + '"><div style="min-width:0"><div class="nm">' + esc(c ? c.nome : 'Cliente eliminato') + '</div>' +
-      '<div class="ad">N. ' + esc(p.numero) + ' · ' + fmtDate(p.creatoIl) + '</div>' +
+      '<div class="ad">N. ' + esc(p.numero) + ' · ' + fmtDate(p.creatoIl) + ' <span class="tag ' + (p.inviatoIl ? 'ok' : 'warn') + '">' + (p.inviatoIl ? 'Inviato' : 'Da inviare') + '</span></div>' +
       (it.prod.length ? '<div class="ad">' + esc(it.prod.slice(0, 3).join(' · ')) + '</div>' : '') + '</div>' +
       '<span class="count mono">' + fmtEur(prevTot(p).tot) + ICON_NEXT + '</span></button>';
   }, f);
 }
 function viewPreventivi() {
-  app.innerHTML = header('Preventivi', true, '') +
-    '<main class="wrap"><h1 class="h">Preventivi</h1><p class="sub">' + plural(S.preventivi.length, 'preventivo', 'preventivi') + '</p>' +
+  app.innerHTML = '<main class="wrap"><h1 class="h">Preventivi</h1><p class="sub">' + plural(S.preventivi.length, 'preventivo', 'preventivi') + '</p>' +
+    (S.preventivi.length ? '<div class="psumr"><div><span>Da inviare</span><b>' + unsentN() + '</b></div><div><span>Totale IVA inclusa</span><b class="mono">' + fmtEur(S.preventivi.reduce(function (a, p) { return a + prevTot(p).tot; }, 0)) + '</b></div></div>' : '') +
     (S.preventivi.length ? filtriUi('preventivi') : '') + '<div id="list">' + prevRowsHtml() + '</div></main>' +
     '<div class="bar"><div class="wrap"><button class="btn pri" data-act="newprev">Nuovo preventivo</button></div></div>';
 }
@@ -2883,6 +3217,11 @@ function prevRigaHtml(r, i) {
     '<div class="prbtn"><button class="btn danger" data-act="prowdel" data-ri="' + i + '">Rimuovi riga</button></div>' +
     '</div>';
 }
+function prevBarHtml() {
+  var p = S.prev, tl = tabList(p), t = tabTot(p, tl[0]);
+  if (tl.length > 1) return '<div class="ptb"><div class="l"><span>Totale IVA inclusa</span>' + tl.map(function (n) { return '<div style="font-size:15px;font-weight:700">' + esc((p.tabTit && p.tabTit[n]) || ('Soluzione ' + n)) + ': <span class="mono" style="display:inline;font-size:15px;color:var(--ink)">' + fmtEur(tabTot(p, n).tot) + '</span></div>'; }).join('') + '</div></div>';
+  return '<div class="ptb"><div class="l"><span>Totale IVA inclusa</span><b class="mono">' + fmtEur(t.tot) + '</b></div><div class="r">Imponibile ' + fmtEur(t.imp) + '<br>IVA ' + fmtEur(t.iva) + '</div></div>';
+}
 function prevTotHtml() {
   var p = S.prev, tl = tabList(p);
   return tl.map(function (n) {
@@ -2921,6 +3260,7 @@ function viewPreventivo() {
   app.innerHTML = header('Preventivo ' + p.numero, true, '<button class="hbtn" data-act="pprev">Anteprima</button><button class="hbtn" data-act="pexport">Crea PDF</button>') +
     '<main class="wrap">' +
     '<dl class="dl"><dt>Cliente</dt><dd>' + esc(c ? c.nome : '—') + '</dd>' + (c && c.indirizzo ? '<dt>Indirizzo</dt><dd>' + esc(c.indirizzo) + '</dd>' : '') + '<dt>Data</dt><dd>' + fmtDate(p.creatoIl) + '</dd></dl>' +
+    '<label class="sentbox"><input type="checkbox" data-psent="1"' + (p.inviatoIl ? ' checked' : '') + '><span>Già inviato al cliente</span></label>' +
     '<div class="pickcard">' + catPickerHtml() + '</div>' +
     '<div id="prows" style="margin-top:14px">' + prevTabelleHtml() + '</div>' +
     '<div class="btnrow"><button class="btn" data-act="plink">Aggiungi un rilievo</button><button class="btn" data-act="paddtab">Nuova soluzione (alternativa)</button></div>' +
@@ -2937,7 +3277,8 @@ function viewPreventivo() {
     '<label class="lb" for="p-az">I tuoi dati in alto sul PDF (nome azienda, indirizzo, partita IVA)</label><textarea id="p-az" class="in" data-pz="1" placeholder="Es. Nome azienda&#10;Via…&#10;P.IVA…">' + esc(az) + '</textarea>' +
     '</details>' +
     '<div class="acts"><button class="btn danger block" data-act="pdel">Elimina preventivo</button></div>' +
-    '</main>';
+    '</main>' +
+    '<div class="bar" style="bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))"><div class="wrap"><div id="ptotbar" style="width:100%">' + prevBarHtml() + '</div></div></div>';
 }
 var prevSaveT = null, footT = null;
 function queuePrevSave() { clearTimeout(prevSaveT); prevSaveT = setTimeout(savePrev, 450); }
@@ -2971,6 +3312,7 @@ function prevInput(el) {
   } else if (f === 'listinoIva') { p.listinoIva = el.value; savePrev(); viewPreventivo(); return true; }
   else p[f] = el.value;
   var tb = $('#ptotbox'); if (tb) tb.innerHTML = prevTotHtml();
+  var tbb = $('#ptotbar'); if (tbb) tbb.innerHTML = prevBarHtml();
   queuePrevSave(); return true;
 }
 
@@ -3181,6 +3523,7 @@ async function esportaPreventivo() {
     catch (el) { if (lay && el && el.message !== 'pdf-lib') { toast('Non riesco a usare il layout "' + lay.nome + '": uso quello generico.', 6000); bytes = await creaPdfPreventivo(p); } else throw el; }
     await dl.save({ filename: 'preventivo-' + String(p.numero).replace('/', '-') + '-' + slug(c ? c.nome : '') + '.pdf', data: new Blob([bytes], { type: 'application/pdf' }) });
     toast('PDF pronto.');
+    if (!p.inviatoIl) { p.inviatoIl = Date.now(); savePrev(); }
   } catch (e) {
     if (e && e.code === 'declined') return;
     toast(e && e.message === 'pdf-lib' ? 'Non riesco a creare il PDF: serve la connessione internet.' : 'Non sono riuscito a creare il PDF.');
@@ -3189,8 +3532,12 @@ async function esportaPreventivo() {
 
 /* ---------- Eventi dell'app ---------- */
 app.addEventListener('click', async function (e) {
-  var t = e.target.closest('[data-act],[data-cid],[data-rid],[data-qid],[data-nid],[data-mode],[data-iid],[data-isz],[data-pc],[data-pw],[data-nav],[data-lid],[data-pid],[data-fk],[data-fopen],[data-freset],[data-fid],[data-ccid],[data-cpid],[data-kcat],[data-codid],[data-cpick],[data-lyid]');
+  var t = e.target.closest('[data-act],[data-cid],[data-rid],[data-qid],[data-nid],[data-mode],[data-iid],[data-isz],[data-pc],[data-pw],[data-nav],[data-lid],[data-pid],[data-fk],[data-fopen],[data-freset],[data-fid],[data-ccid],[data-cpid],[data-kcat],[data-codid],[data-cpick],[data-lyid],[data-theme-set],[data-mapcli],[data-mapmiss],[data-mf],#mlay');
   if (!t) return;
+  if (t.id === 'mlay') { var nx = MAP.tile === 'mappa' ? 'sat' : 'mappa'; if (MAP.m && MAP.tl) { MAP.m.removeLayer(MAP.tl[MAP.tile]); MAP.tl[nx].addTo(MAP.m); } MAP.tile = nx; t.textContent = nx === 'mappa' ? 'Sat' : 'Mappa'; return; }
+  if (t.dataset.mf) { MAP.filt = t.dataset.mf; Array.prototype.forEach.call(document.querySelectorAll('#mchips .mchip'), function (b) { b.classList.toggle('on', b.dataset.mf === MAP.filt); }); mapSel(null); mapDraw(true); return; }
+  if (t.dataset.mapmiss) { sheetMapMiss(); return; }
+  if (t.dataset.mapcli) { var mc = clienteDi(t.dataset.mapcli); if (mc) { closeSheet(true); S.cliente = mc; S.view = 'cliente'; render(); } return; }
   if (t.dataset.kcat) { S.catCat = t.dataset.kcat; S.view = 'catcat'; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.cpid) { S.catVer = 0; S.catProd = t.dataset.cpid; S.view = 'catprod'; render(); return; }
   if (t.dataset.ccid) { S.codCart = t.dataset.ccid; S.view = 'codcart'; render(); return; }
@@ -3205,6 +3552,8 @@ app.addEventListener('click', async function (e) {
   if (t.dataset.fk) { var fk = t.dataset.fk.split('.'); S.fil[fk[0]][fk[1]] = t.dataset.fv; refreshLista(fk[0], true); return; }
   if (t.dataset.fopen) { var kf = S.view === 'preventivi' ? 'preventivi' : 'clienti'; S.fil.open = !S.fil.open; refreshLista(kf, true); return; }
   if (t.dataset.freset) { var kr = S.view === 'preventivi' ? 'preventivi' : 'clienti', q0 = S.fil[kr].q; S.fil[kr] = filDef(); S.fil[kr].q = q0; refreshLista(kr, true); return; }
+  if (t.dataset.themeSet !== undefined) { var tv = t.dataset.themeSet; lsSet('rm_tema', tv); if (tv) document.documentElement.setAttribute('data-theme', tv); else document.documentElement.removeAttribute('data-theme'); render(); return; }
+  if (t.dataset.nav === 'azienda') { sheetHome(); return; }
   if (t.dataset.nav) { S.view = t.dataset.nav; S.search = ''; S.cartella = null; render(); return; }
   if (t.dataset.lid) { S.listino = listinoDi(t.dataset.lid); if (S.listino) { S.listBack = null; S.view = 'listino'; render(); } return; }
   if (t.dataset.pid) { S.prev = S.preventivi.filter(function (x) { return x.id === t.dataset.pid; })[0]; if (S.prev) { S.prevFrom = S.view === 'cliente' ? 'cliente' : 'lista'; S.view = 'preventivo'; render(); } return; }
@@ -3244,9 +3593,12 @@ app.addEventListener('click', async function (e) {
       else if (S.view === 'layout') { S.view = 'preventivi'; }
       else if (S.view === 'listino') { if (S.listBack) { S.view = 'preventivo'; S.prev = S.listBack; S.listBack = null; } else S.view = 'listini'; S.listino = null; }
       else if (S.view === 'preventivo') { await savePrev(); S.view = (S.prevFrom === 'cliente' && S.cliente) ? 'cliente' : 'preventivi'; S.prev = null; }
+      else if (S.view === 'listini' || S.view === 'catalogo' || S.view === 'codici') { S.view = 'impostazioni'; }
       else { S.view = 'home'; S.cliente = null; }
       render(); break;
     case 'edithome': sheetHome(); break;
+    case 'homenewril': sheetPickCliente(); break;
+    case 'mapretry': render(); break;
     case 'newlist': sheetNewListino(); break;
     case 'newcodcart': sheetCodCart(null); break;
     case 'editcodcart': sheetCodCart(S.cod.cartelle.filter(function (x) { return x.id === S.codCart; })[0]); break;
@@ -3341,6 +3693,7 @@ app.addEventListener('click', async function (e) {
     case 'editcartella': sheetCartella(S.cartella ? cartellaDi(S.cartella) : null); break;
     case 'editcliente': sheetCliente(S.cliente); break;
     case 'newril': sheetNewRil(); break;
+    case 'rvsheet': { var rb = $('#rvbody'); if (rb) { rb.hidden = !rb.hidden; t.setAttribute('aria-expanded', rb.hidden ? 'false' : 'true'); } break; }
     case 'gosec': var sc = $('#sec2'); if (sc) sc.scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
     case 'gotop': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
     case 'pgprev': pagGo((S.ril.pagCur || 0) - 1); break;
@@ -3396,6 +3749,7 @@ app.addEventListener('click', async function (e) {
 });
 document.addEventListener('toggle', function (e) { var d = e.target; if (d && d.dataset && d.dataset.dk) { S.catOpen = S.catOpen || {}; S.catOpen[d.dataset.dk] = d.open; } }, true);
 app.addEventListener('input', function (e) {
+  if (e.target.id === 'msearch') { MAP.q = e.target.value; mapSel(null); mapDraw(true); return; }
   var el = e.target;
   if (el.id === 'cat-cat') { catFillModels(); return; }
   if (el.dataset.ce !== undefined) { catInput(el); return; }
@@ -3411,8 +3765,11 @@ app.addEventListener('input', function (e) {
   if (el.dataset.d) { S.ril.dettagli[el.dataset.d] = el.value; queueSave(); }
   if (el.dataset.t) { S.ril.titolo = el.value; queueSave(); updateSide(); }
 });
+app.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'r-titolo') e.target.blur(); });
 app.addEventListener('change', function (e) {
   var el = e.target;
+  if (el.dataset.psent && S.prev) { S.prev.inviatoIl = el.checked ? Date.now() : 0; savePrev(); return; }
+  if (el.id === 'r-titolo' && S.ril && !el.value.trim()) { el.value = 'Senza nome'; S.ril.titolo = 'Senza nome'; queueSave(); return; }
   if (el.dataset.fsel) { var fs = el.dataset.fsel.split('.'); S.fil[fs[0]][fs[1]] = el.value; refreshLista(fs[0], true); return; }
   if (S.view === 'preventivo' && S.prev && el.dataset.pf === 'desc') {
     var rw = el.closest('[data-ri]'), rr = rw && S.prev.righe[Number(rw.dataset.ri)];
@@ -3837,6 +4194,7 @@ async function catListiniUi() {
   if (!ok) memMode = true;
   try { if (navigator.storage && navigator.storage.persist) S.persist = await navigator.storage.persist(); } catch (e) {}
   try { await loadAll(); } catch (e) { memMode = true; S.clienti = []; S.rilievi = []; }
+  try { if (S.preventivi.length && !lsGet('rm_mig48', '')) { for (var mi = 0; mi < S.preventivi.length; mi++) { var mp = S.preventivi[mi]; if (!mp.inviatoIl) { mp.inviatoIl = mp.creatoIl || Date.now(); await dbPut('preventivi', mp); } } lsSet('rm_mig48', '1'); } } catch (e) {}
   render();
   if (sbSess()) { syncNow(); rtStart(); }
   setInterval(function () { if (sbSess() && !document.hidden) syncNow(); }, 60000);
