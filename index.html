@@ -388,6 +388,10 @@ main.wrap:first-child{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .rvfull .stage{border-radius:0;flex:none}
 .rvfull .zoom{right:max(12px,env(safe-area-inset-right,0px));top:50%;bottom:auto;transform:translateY(-70%)}
 .rvfull .zoom button{width:44px;height:44px;border-radius:22px;font-size:16px}
+.rvrow{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%}
+.rvdock .zoom{position:static;transform:none;display:flex;flex-direction:row;gap:2px;padding:3px;border-radius:26px;background:var(--bar);border:1.5px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);flex:none}
+.rvdock .zoom button{width:38px;height:44px;min-width:0;padding:0;border-radius:22px;background:transparent;box-shadow:none;color:var(--ink);font-size:15px}
+.rvdock .rvrow .tool{min-width:54px;padding:0 4px}
 .rvtop{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-left,0px)) 26px max(14px,env(safe-area-inset-right,0px));background:linear-gradient(rgba(14,16,19,.82),rgba(14,16,19,0));pointer-events:none}
 .rvtop>*{pointer-events:auto}
 .rvbtn{min-width:44px;height:44px;border-radius:22px;border:0;background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;padding:0 16px;flex:none;box-shadow:var(--shadow)}
@@ -431,7 +435,9 @@ main.wrap:first-child{padding-top:calc(12px + env(safe-area-inset-top,0px))}
  .rvsheet:has(.rvh[aria-expanded="true"]) .rvht{align-items:flex-start;text-align:left}
  .rvsheet:has(.rvh[aria-expanded="true"]) .rvht b{font-size:15px}
  .rvsheet:has(.rvh[aria-expanded="true"]) .rvh svg{display:block}
- .rvfull .zoom{position:fixed;top:calc(66px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:auto;transform:none}
+ .rvrow{display:contents}
+ .rvfull .zoom{position:fixed;top:calc(66px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:auto;transform:none;flex-direction:column;gap:8px;padding:0;background:none;border:0;box-shadow:none}
+ .rvdock .zoom button{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.92);color:#0D1013;box-shadow:0 1px 6px rgba(0,0,0,.25)}
  .rvfull .pgbar{position:fixed;left:50%;transform:translateX(-50%);bottom:10px}
 }
 
@@ -455,6 +461,7 @@ main.wrap:first-child{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 /* tablet: strumenti e quote in un'unica riga bassa */
 @media (min-width:700px) and (min-height:621px){
  .rvdock{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ .rvrow{display:contents}
  .rvfull .tools{padding:3px;border-radius:26px;flex:none}
  .rvfull .tool{min-width:60px;height:44px;border-radius:22px;gap:1px;font-size:10.5px;padding:0 6px}
  .rvfull .tool svg{width:19px;height:19px}
@@ -572,7 +579,7 @@ async function dbDel(s, id) {
 }
 
 /* ---------- Sincronizzazione online (Supabase): stessi dati su telefono e computer ---------- */
-var APP_VER = 'v56';
+var APP_VER = 'v57';
 var SB = { url: 'https://hscotybcbtvvignhyyzb.supabase.co', key: 'sb_publishable_hud_y8DUmgxrHt5ohdP-ug_1zokOiNr' };
 var SYNC_STORES = ['clienti', 'rilievi', 'foto', 'listini', 'pdf', 'preventivi', 'impostazioni'];
 var syncSt = { busy: false, ts: 0, err: '', again: false }, syncTm = null;
@@ -1501,8 +1508,7 @@ function viewRilievo() {
     '<div class="stage" id="stage" style="width:min(100vw,calc(100vh * ' + ratio + '));width:min(100vw,calc(100dvh * ' + ratio + '))">' +
     '<canvas id="cv" style="aspect-ratio:' + r.w + '/' + r.h + '"></canvas>' +
     '<div class="loupe" id="loupe" hidden><canvas width="120" height="120"></canvas></div>' +
-    '<div class="zoom"><button data-act="zin" aria-label="Ingrandisci">+</button><button data-act="zout" aria-label="Riduci">−</button>' +
-    '<button id="zreset" data-act="zreset" aria-label="Zoom originale">1×</button></div></div>' +
+    '</div>' +
     '<div class="rvtop"><button class="rvbtn round" data-act="back" aria-label="Indietro">' + ICON_BACK + '</button>' +
     '<div class="rvname">' + (isIns ? '<b style="font-size:17px">' + esc(r.titolo) + '</b>' : '<input class="rvti" id="r-titolo" data-t="1" value="' + esc(r.titolo) + '" placeholder="Scrivi il nome del rilievo" aria-label="Nome del rilievo" autocomplete="off" maxlength="80">') +
     '<span class="rvsub">' + (isIns ? 'Particolare' : (cl ? esc(cl.nome) : '')) + '</span></div>' +
@@ -1511,8 +1517,10 @@ function viewRilievo() {
     '<div class="rvdock">' +
     (big && r.pagine ? pagBarHtml(r) : '') +
     '<div class="pen" id="pen" hidden>' + penHtml() + '</div>' +
-    '<div class="tools" role="group" aria-label="Strumento">' +
+    '<div class="rvrow"><div class="tools" role="group" aria-label="Strumento">' +
     [['quota', 'Quota'], ['nota', 'Nota'], ['penna', 'Penna'], ['sel', 'Mano']].map(function (t) { return '<button class="tool" data-mode="' + t[0] + '">' + TOOL_ICO[t[0]] + t[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="zoom"><button data-act="zin" aria-label="Ingrandisci">+</button><button data-act="zout" aria-label="Riduci">−</button>' +
+    '<button id="zreset" data-act="zreset" aria-label="Zoom originale">1×</button></div></div>' +
     '<div class="rvsheet" id="sec2"><button class="rvh" data-act="rvsheet" id="rvh" aria-expanded="false"><span class="rvht"><b id="rvcnt">Quote</b><span>' + (isIns ? 'Quote e nome del particolare' : 'Dettagli, preventivo ed esportazione') + '</span></span>' +
     '<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><div class="rvbody" id="rvbody" hidden>' + side + '</div></div>' +
     '</div></div>';
