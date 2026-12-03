@@ -452,6 +452,18 @@ main.wrap:first-child{padding-top:calc(12px + env(safe-area-inset-top,0px))}
  .sheet .seg button{min-height:44px}
  .sheet .btnrow{margin-top:10px}.sheet .btn{min-height:46px}
 }
+/* tablet: strumenti e quote in un'unica riga bassa */
+@media (min-width:700px) and (min-height:621px){
+ .rvdock{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ .rvfull .tools{padding:3px;border-radius:26px;flex:none}
+ .rvfull .tool{min-width:60px;height:44px;border-radius:22px;gap:1px;font-size:10.5px;padding:0 6px}
+ .rvfull .tool svg{width:19px;height:19px}
+ .rvsheet{width:auto;flex:0 1 380px;max-width:420px;border-radius:26px}
+ .rvh{padding:5px 14px;min-height:50px}.rvht b{font-size:15px}.rvht span{display:none}.rvh svg{width:20px;height:20px}
+ .rvsheet:has(.rvh[aria-expanded="true"]){position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));width:min(640px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 170px)}
+ .rvsheet:has(.rvh[aria-expanded="true"]) .rvht span{display:block}
+ .rvfull .pen,.rvfull .pgbar{order:-2;flex:none}
+}
 </style>
 
 <div id="app"></div>
@@ -560,7 +572,7 @@ async function dbDel(s, id) {
 }
 
 /* ---------- Sincronizzazione online (Supabase): stessi dati su telefono e computer ---------- */
-var APP_VER = 'v55';
+var APP_VER = 'v56';
 var SB = { url: 'https://hscotybcbtvvignhyyzb.supabase.co', key: 'sb_publishable_hud_y8DUmgxrHt5ohdP-ug_1zokOiNr' };
 var SYNC_STORES = ['clienti', 'rilievi', 'foto', 'listini', 'pdf', 'preventivi', 'impostazioni'];
 var syncSt = { busy: false, ts: 0, err: '', again: false }, syncTm = null;
