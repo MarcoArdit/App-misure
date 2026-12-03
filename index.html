@@ -480,6 +480,13 @@ html,body{touch-action:manipulation}
 .mchk{width:34px;height:34px;flex:none;border-radius:17px;border:2px solid var(--pri);background:transparent;color:color-mix(in srgb,var(--pri) 55%,var(--ink));font-weight:700}
 .memorow.ok .mchk{background:color-mix(in srgb,var(--pri) 18%,transparent)}
 .mdel{min-width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:22px;border-radius:12px}.mdel.arm{font-size:13px;font-weight:700;color:#C0392B;padding:0 8px}
+.notecard .nbn{background:#E3F1FB;color:#1F7FBF}
+.notecard i{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.ntlist{margin-top:10px;max-height:52vh;overflow:auto}
+.ntrow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;color:var(--ink)}
+.ntrow b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ntrow span{display:block;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ntrow small{color:var(--muted);font-size:12px}
+.nttxt{margin-top:12px;height:min(34vh,300px);min-height:0;resize:none;font-size:17px;line-height:1.45}
+@media (max-height:620px){.nttxt{height:34vh}.ntlist{max-height:40vh}}
 </style>
 
 <div id="app"></div>
@@ -588,7 +595,7 @@ async function dbDel(s, id) {
 }
 
 /* ---------- Sincronizzazione online (Supabase): stessi dati su telefono e computer ---------- */
-var APP_VER = 'v58';
+var APP_VER = 'v59';
 var SB = { url: 'https://hscotybcbtvvignhyyzb.supabase.co', key: 'sb_publishable_hud_y8DUmgxrHt5ohdP-ug_1zokOiNr' };
 var SYNC_STORES = ['clienti', 'rilievi', 'foto', 'listini', 'pdf', 'preventivi', 'impostazioni'];
 var syncSt = { busy: false, ts: 0, err: '', again: false }, syncTm = null;
@@ -2667,32 +2674,60 @@ function sheetAg(id) {
     if (!e) setTimeout(function () { $('#ag-t', sh).focus(); }, 60);
   });
 }
-function memoOpen() { return (S.memo || []).filter(function (m) { return !m.ok; }); }
+function notaTitolo(m) { var l = String(m.txt || '').split('\n').map(function (x) { return x.replace(/^\s*[•\-]\s?/, '').trim(); }).filter(Boolean); return l[0] || 'Nota vuota'; }
+function noteList() { return (S.memo || []).slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }); }
 function memoCard() {
-  var o = memoOpen(), pre = o.slice(0, 2).map(function (m) { return esc(m.txt); }).join(' · ');
-  return '<button type="button" class="memocard" data-act="memo"><span class="tx"><b>Da ricordare' + (o.length ? ' · ' + o.length : '') + '</b><i>' + (pre || 'Note senza data, per esempio cose da comprare. Tocca per scrivere.') + '</i></span>' + ICON_NEXT + '</button>';
+  var l = noteList().slice(0, 3);
+  return '<button type="button" class="alertc notecard" data-act="memo"><span class="nb nbn">' + ICON_NOTE + '</span><span class="tx"><b>Appunti</b>' +
+    (l.length ? l.map(function (m) { return '<i>' + esc(notaTitolo(m)) + '</i>'; }).join('') : '<i>Scrivi qui le cose da non dimenticare.</i>') + '</span>' + ICON_NEXT + '</button>';
 }
 function sheetMemo() {
-  function list() {
-    var all = (S.memo || []).slice().sort(function (a, b) { return (a.ok ? 1 : 0) - (b.ok ? 1 : 0) || (b.ts || 0) - (a.ts || 0); });
-    return all.length ? all.map(function (m) {
-      return '<div class="memorow' + (m.ok ? ' ok' : '') + '"><button type="button" class="mchk" data-mid="' + esc(m.id) + '" aria-label="' + (m.ok ? 'Segna da fare' : 'Segna fatto') + '">' + (m.ok ? '✓' : '') + '</button><span class="mtx">' + esc(m.txt) + '</span><button type="button" class="mdel" data-mdel="' + esc(m.id) + '" aria-label="Elimina">×</button></div>';
-    }).join('') : '<p class="agempty">Niente da ricordare. Scrivi qui sotto la prima cosa.</p>';
-  }
-  openSheet('<h2 class="sh">Da ricordare</h2><p class="muted" style="margin:4px 0 10px">Note senza giorno preciso. Tocca il cerchio quando l\'hai fatta.</p>' +
-    '<div class="memoadd"><input id="mm-t" class="in" placeholder="Es. Ferramenta: viti, tasselli" autocomplete="off"><button type="button" class="btn pri" id="mm-add">Aggiungi</button></div>' +
-    '<div id="mm-list" class="memolist">' + list() + '</div><div class="btnrow"><button class="btn" data-x="close">Chiudi</button></div>', function (sh) {
-    var armed = null;
-    function redraw() { $('#mm-list', sh).innerHTML = list(); }
-    async function add() { var t = $('#mm-t', sh).value.trim(); if (!t) return; if (!S.memo) S.memo = []; S.memo.push({ id: uid(), txt: t, ok: 0, ts: Date.now() }); $('#mm-t', sh).value = ''; await agSave(); redraw(); $('#mm-t', sh).focus(); }
-    $('#mm-add', sh).addEventListener('click', add);
-    $('#mm-t', sh).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } });
-    $('#mm-list', sh).addEventListener('click', async function (e) {
-      var c = e.target.closest('[data-mid]'), d = e.target.closest('[data-mdel]');
-      if (c) { var m = S.memo.filter(function (x) { return x.id === c.dataset.mid; })[0]; if (m) { m.ok = m.ok ? 0 : Date.now(); await agSave(); redraw(); } }
-      else if (d) { if (armed === d.dataset.mdel) { S.memo = S.memo.filter(function (x) { return x.id !== armed; }); armed = null; await agSave(); redraw(); } else { armed = d.dataset.mdel; d.textContent = 'Elimina?'; d.classList.add('arm'); setTimeout(function () { if (armed === d.dataset.mdel) { armed = null; if (d.isConnected) { d.textContent = '×'; d.classList.remove('arm'); } } }, 2500); } }
-    });
-  });
+  openSheet('<div id="nt-root"></div>', function (sh) {
+    var root = $('#nt-root', sh), cur = null, armed = false, tmr = null;
+    async function persist() { await agSave(); }
+    function showList() {
+      cur = null;
+      var l = noteList();
+      root.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 class="sh" style="margin:0">Appunti</h2><button type="button" class="btn pri" id="nt-new" style="min-height:42px;padding:0 16px">+ Nuova</button></div>' +
+        '<div class="ntlist">' + (l.length ? l.map(function (m) {
+          var rows = String(m.txt || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean), pre = rows.slice(1, 3).join(' · ');
+          return '<button type="button" class="ntrow" data-nid="' + esc(m.id) + '"><b>' + esc(notaTitolo(m)) + '</b>' + (pre ? '<span>' + esc(pre) + '</span>' : '') + '<small>' + esc(fmtDate(m.ts || Date.now())) + '</small></button>';
+        }).join('') : '<p class="agempty" style="margin:16px 4px">Nessun appunto. Tocca "+ Nuova" per scrivere il primo.</p>') + '</div><div class="btnrow"><button class="btn" data-x="close">Chiudi</button></div>';
+      $('#nt-new', root).addEventListener('click', function () { var m = { id: uid(), txt: '', ts: Date.now() }; if (!S.memo) S.memo = []; S.memo.push(m); showEdit(m.id); });
+      root.querySelectorAll('[data-nid]').forEach(function (b) { b.addEventListener('click', function () { showEdit(b.dataset.nid); }); });
+    }
+    function showEdit(id) {
+      var m = (S.memo || []).filter(function (x) { return x.id === id; })[0]; if (!m) return showList();
+      cur = m; armed = false;
+      root.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><button type="button" class="btn" id="nt-back" style="min-height:42px;padding:0 14px">‹ Appunti</button><button type="button" class="btn pri" id="nt-done" style="min-height:42px;padding:0 16px">Fatto</button></div>' +
+        '<textarea id="nt-txt" class="in nttxt" placeholder="Titolo" aria-label="Appunto"></textarea>' +
+        '<div class="btnrow" style="margin-top:10px"><button type="button" class="btn" id="nt-bul" style="flex:1">• Elenco puntato</button><button type="button" class="btn danger" id="nt-del">Elimina</button></div>';
+      var ta = $('#nt-txt', root); ta.value = m.txt || '';
+      function save() { m.txt = ta.value; m.ts = Date.now(); clearTimeout(tmr); tmr = setTimeout(persist, 400); }
+      ta.addEventListener('input', save);
+      ta.addEventListener('beforeinput', function (e) {
+        if (e.inputType !== 'insertLineBreak' && e.inputType !== 'insertParagraph') return;
+        var v = ta.value, pos = ta.selectionStart, ls = v.lastIndexOf('\n', pos - 1) + 1, line = v.slice(ls, pos), mm = /^(\s*)•\s?(.*)$/.exec(line);
+        if (!mm) return;
+        e.preventDefault();
+        if (!mm[2].trim()) { ta.value = v.slice(0, ls) + v.slice(pos); ta.selectionStart = ta.selectionEnd = ls; }
+        else { var ins = '\n' + mm[1] + '• '; ta.value = v.slice(0, pos) + ins + v.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = pos + ins.length; }
+        save();
+      });
+      $('#nt-bul', root).addEventListener('click', function () {
+        var v = ta.value, s0 = ta.selectionStart, s1 = ta.selectionEnd, ls = v.lastIndexOf('\n', s0 - 1) + 1, le = v.indexOf('\n', s1); if (le < 0) le = v.length;
+        var lines = v.slice(ls, le).split('\n'), all = lines.every(function (x) { return /^\s*•\s?/.test(x) || !x.trim(); }) && lines.some(function (x) { return x.trim(); });
+        var out = lines.map(function (x) { return all ? x.replace(/^(\s*)•\s?/, '$1') : (/^\s*•/.test(x) ? x : '• ' + x); }).join('\n');
+        ta.value = v.slice(0, ls) + out + v.slice(le); ta.selectionStart = ta.selectionEnd = ls + out.length; ta.focus(); save();
+      });
+      function back() { if (!String(m.txt || '').trim()) S.memo = S.memo.filter(function (x) { return x !== m; }); clearTimeout(tmr); persist().then(function () { showList(); render(); }); }
+      $('#nt-back', root).addEventListener('click', back); $('#nt-done', root).addEventListener('click', back);
+      var dl = $('#nt-del', root);
+      dl.addEventListener('click', function () { if (!armed) { armed = true; dl.textContent = 'Tocca ancora'; setTimeout(function () { armed = false; if (dl.isConnected) dl.textContent = 'Elimina'; }, 2500); return; } S.memo = S.memo.filter(function (x) { return x !== m; }); clearTimeout(tmr); persist().then(function () { showList(); render(); }); });
+      setTimeout(function () { ta.focus(); }, 60);
+    }
+    showList();
+  }, function () { var n = (S.memo || []).length; S.memo = (S.memo || []).filter(function (m) { return String(m.txt || '').trim(); }); agSave(); render(); });
 }
 function senzaPrev() {
   var out = [];
@@ -2711,6 +2746,7 @@ function sheetSenzaPrev() {
     '</div><div class="btnrow"><button class="btn" data-x="close">Chiudi</button></div>');
 }
 function unsentN() { return S.preventivi.filter(function (p) { return !p.inviatoIl; }).length; }
+var ICON_NOTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 var ICON_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
 var ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 function viewHome() {
