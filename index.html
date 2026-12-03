@@ -299,6 +299,37 @@ body.hasnav .bar{bottom:calc(88px + env(safe-area-inset-bottom,0px));padding-bot
 body.hasnav .toast{bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 body.rvmode{overflow:hidden;padding-bottom:0}
 .home .co{padding-top:6px}
+.cal{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:12px 12px 10px;margin-top:4px;container-type:inline-size}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:6px;font:400 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calnav button{height:46px;padding:0 6px;display:flex;align-items:center;gap:6px;color:var(--muted);font:inherit;text-transform:uppercase;background:none;border:0}
+.calnav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.calnav b{color:var(--ink);font-weight:500;text-transform:uppercase}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 6px}
+.calw{margin-top:12px}.calw span{font:400 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;color:#1F7FBF;text-transform:uppercase;padding:0 2px}
+.calg{margin-top:6px}
+.cell{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;min-height:62px;border:0;border-top:1.5px solid var(--line);background:none;padding:6px 2px;gap:4px;color:var(--ink)}
+.cell.out{visibility:hidden}
+.cell .n{font:300 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);letter-spacing:-.02em}
+.cell.has .n{color:var(--ink);font-weight:400}
+.cell.today{border-top-color:var(--pri)}.cell.today .n{color:#1F7FBF;font-weight:500}
+.cell.sel{background:color-mix(in srgb,var(--pri) 18%,transparent);border-top-color:var(--pri);border-radius:0 0 10px 10px}
+.cell .dots{display:flex;gap:3px;flex-wrap:wrap}.cell .dots i{width:6px;height:6px;border-radius:3px;background:var(--pri)}.cell .dots i.n2{background:#D08A1E}
+.cell .evs{display:none}
+@container (min-width:640px){
+ .cell{min-height:116px;padding:8px 4px}.cell .n{font-size:30px}.cell .dots{display:none}
+ .cell .evs{display:flex;flex-direction:column;gap:6px;width:100%}
+ .cell .evs span{display:-webkit-box;font-size:12.5px;line-height:1.25;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .cell .evs small{display:block;font:400 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+ .cell .evs .nt{color:#D08A1E}.cell .evs em{font:normal 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:#1F7FBF}
+}
+.agday h4{margin:14px 4px 8px;font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.agev{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--surface);border:0;border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin-bottom:8px;color:var(--ink)}
+.agev .tm{font:400 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);width:48px;flex:none;padding-top:2px}
+.agev .bar2{width:4px;align-self:stretch;border-radius:2px;background:var(--pri);flex:none}.agev.nt .bar2{background:#D08A1E}
+.agev .tx{flex:1;min-width:0}.agev .tx b{display:block;font-size:16px}.agev .tx span{display:block;color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.agempty{color:var(--muted);font-size:14px;margin:2px 4px 6px}
+.agseg{display:flex;gap:8px;margin-top:10px}.agseg button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;color:var(--ink)}.agseg button[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bigbtn{width:100%;margin-top:18px;display:flex;align-items:center;gap:16px;text-align:left;background:var(--pri);color:var(--pri-ink);border:0;border-radius:28px;padding:20px;box-shadow:0 8px 24px rgba(56,182,255,.35)}
 .bigbtn .pl{width:56px;height:56px;border-radius:28px;background:rgba(255,255,255,.4);display:grid;place-items:center;flex:none}
 .bigbtn .pl svg{width:30px;height:30px}
@@ -492,7 +523,7 @@ async function dbDel(s, id) {
 }
 
 /* ---------- Sincronizzazione online (Supabase): stessi dati su telefono e computer ---------- */
-var APP_VER = 'v49';
+var APP_VER = 'v50';
 var SB = { url: 'https://hscotybcbtvvignhyyzb.supabase.co', key: 'sb_publishable_hud_y8DUmgxrHt5ohdP-ug_1zokOiNr' };
 var SYNC_STORES = ['clienti', 'rilievi', 'foto', 'listini', 'pdf', 'preventivi', 'impostazioni'];
 var syncSt = { busy: false, ts: 0, err: '', again: false }, syncTm = null;
@@ -748,6 +779,7 @@ async function loadAll() {
   try { await catLoad(); } catch (e) { S.catalogo = []; }
   try { var c2 = await dbGet('impostazioni', 'codici2'); S.cod = { cartelle: (c2 && c2.cartelle) || [], codici: (c2 && c2.codici) || [] }; } catch (e) { S.cod = { cartelle: [], codici: [] }; }
   try { var ly = await dbGet('impostazioni', 'layout'); S.layouts = ly && Array.isArray(ly.lista) ? ly.lista : []; } catch (e) { S.layouts = []; }
+  try { var ag = await dbGet('impostazioni', 'agenda'); S.agenda = ag && Array.isArray(ag.ev) ? ag.ev : []; } catch (e) { S.agenda = []; }
   S.preventivi = await dbAll('preventivi');
 }
 
@@ -2404,7 +2436,7 @@ async function backup() {
   try {
     var foto = await dbAll('foto'), out = { v: 1, clienti: S.clienti.concat(S.cartelle), rilievi: S.rilievi, foto: [] };
     for (var i = 0; i < foto.length; i++) out.foto.push({ id: foto[i].id, w: foto[i].w, h: foto[i].h, data: await blobToDataUrl(foto[i].blob) });
-    out.home = S.home; out.prodotti = S.prodotti; out.codici = S.codici; out.codici2 = S.cod; out.layout = S.layouts; out.listini = S.listini; out.preventivi = S.preventivi; out.catalogo = S.catalogo; out.pdf = [];
+    out.agenda = S.agenda || []; out.home = S.home; out.prodotti = S.prodotti; out.codici = S.codici; out.codici2 = S.cod; out.layout = S.layouts; out.listini = S.listini; out.preventivi = S.preventivi; out.catalogo = S.catalogo; out.pdf = [];
     var pdfs = await dbAll('pdf');
     for (i = 0; i < pdfs.length; i++) out.pdf.push({ id: pdfs[i].id, data: await blobToDataUrl(new Blob([pdfs[i].buf], { type: 'application/pdf' })) });
     var d = new Date().toISOString().slice(0, 10);
@@ -2420,6 +2452,7 @@ async function restore(file) {
     for (var i = 0; i < j.clienti.length; i++) await dbPut('clienti', j.clienti[i]);
     for (i = 0; i < j.rilievi.length; i++) await dbPut('rilievi', j.rilievi[i]);
     for (i = 0; i < (j.foto || []).length; i++) { var f = j.foto[i]; await dbPut('foto', { id: f.id, w: f.w, h: f.h, blob: dataUrlToBlob(f.data) }); }
+    if (Array.isArray(j.agenda)) await dbPut('impostazioni', { id: 'agenda', ev: j.agenda });
     if (j.home && typeof j.home === 'object') await dbPut('impostazioni', { id: 'home', titolo: j.home.titolo, dati: j.home.dati, logo: j.home.logo || '', footer: j.home.footer });
     if (Array.isArray(j.prodotti)) await dbPut('impostazioni', { id: 'prodotti', lista: j.prodotti });
     if (Array.isArray(j.codici)) await dbPut('impostazioni', { id: 'codici', lista: j.codici });
@@ -2511,17 +2544,92 @@ function sheetHome() {
     setTimeout(function () { var i = $('#h-t', sh); i.focus(); i.select(); }, 60);
   });
 }
+var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+var GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+var AG = null;
+function isoD(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function agInit() { if (!AG) { var n = new Date(); AG = { y: n.getFullYear(), m: n.getMonth(), sel: isoD(n) }; } }
+function agDay(d) { return (S.agenda || []).filter(function (e) { return e.d === d; }).sort(function (a, b) { return (a.t || '99') < (b.t || '99') ? -1 : (a.t || '99') > (b.t || '99') ? 1 : 0; }); }
+function agChev(l) { return '<svg viewBox="0 0 24 24"><path d="' + (l ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6') + '"/></svg>'; }
+function agMon(m, y) { var d = new Date(y, m, 1); return MESI[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); }
+function calHtml() {
+  agInit();
+  var first = new Date(AG.y, AG.m, 1), off = (first.getDay() + 6) % 7, nd = new Date(AG.y, AG.m + 1, 0).getDate(), rows = Math.ceil((off + nd) / 7), ti = isoD(new Date());
+  var h = '<div class="sech" style="display:flex;justify-content:space-between;align-items:center;margin:24px 4px 6px"><h2 class="sec" style="margin:0">Calendario</h2><button type="button" class="btn" data-act="agadd" style="min-height:40px;padding:0 14px;font-size:14px">+ Aggiungi</button></div>';
+  h += '<section class="cal" aria-label="Calendario"><div class="calnav"><button type="button" data-act="calm" data-v="-1" aria-label="Mese precedente">' + agChev(true) + agMon(AG.m - 1, AG.y) + '</button><b>' + MESI[AG.m].slice(0, 3) + ' ' + AG.y + '</b><button type="button" data-act="calm" data-v="1" aria-label="Mese successivo">' + agMon(AG.m + 1, AG.y) + agChev(false) + '</button></div>';
+  h += '<div class="calw">' + ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div><div class="calg">';
+  for (var i = 0; i < rows * 7; i++) {
+    var n = i - off + 1;
+    if (n < 1 || n > nd) { h += '<span class="cell out"></span>'; continue; }
+    var d = AG.y + '-' + String(AG.m + 1).padStart(2, '0') + '-' + String(n).padStart(2, '0'), ev = agDay(d);
+    h += '<button type="button" class="cell' + (ev.length ? ' has' : '') + (d === ti ? ' today' : '') + (d === AG.sel ? ' sel' : '') + '" data-act="calday" data-d="' + d + '" aria-label="' + n + ' ' + MESI[AG.m] + (ev.length ? ', ' + ev.length + ' voci' : '') + '"><span class="n">' + String(n).padStart(2, '0') + '</span>' +
+      '<span class="dots">' + ev.slice(0, 4).map(function (e) { return '<i class="' + (e.k === 'nota' ? 'n2' : '') + '"></i>'; }).join('') + '</span>' +
+      '<span class="evs">' + ev.slice(0, 2).map(function (e) { return '<span class="' + (e.k === 'nota' ? 'nt' : '') + '">' + (e.t ? '<small>' + esc(e.t.replace(':', 'h')) + '</small>' : '') + esc(e.title) + '</span>'; }).join('') + (ev.length > 2 ? '<em>+ ' + (ev.length - 2) + (ev.length - 2 === 1 ? ' voce' : ' voci') + '</em>' : '') + '</span></button>';
+  }
+  var p = AG.sel.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]), ev2 = agDay(AG.sel);
+  h += '</div></section><div class="agday"><h4>' + GIORNI[dt.getDay()] + ' ' + dt.getDate() + ' ' + MESI[dt.getMonth()] + '</h4>' + (ev2.length ? ev2.map(function (e) {
+    var c = e.cl ? clienteDi(e.cl) : null;
+    return '<button type="button" class="agev' + (e.k === 'nota' ? ' nt' : '') + '" data-act="agedit" data-id="' + esc(e.id) + '"><span class="bar2"></span><span class="tm">' + esc(e.t || 'Nota') + '</span><span class="tx"><b>' + esc(e.title) + '</b>' + (c ? '<span>' + esc(c.nome) + (c.indirizzo ? ' · ' + esc(c.indirizzo) : '') + '</span>' : '') + (e.txt ? '<span>' + esc(e.txt) + '</span>' : '') + '</span></button>';
+  }).join('') : '<p class="agempty">Niente in programma. Tocca "+ Aggiungi" per segnare un appuntamento o una nota.</p>') + '</div>';
+  return h;
+}
+async function agSave() { try { await dbPut('impostazioni', { id: 'agenda', ev: S.agenda || [] }); } catch (e) { toast('Impossibile salvare su questo dispositivo.'); } }
+function sheetAg(id) {
+  agInit();
+  var e = id ? (S.agenda || []).filter(function (x) { return x.id === id; })[0] : null, kind = e ? e.k : 'app';
+  openSheet('<h2 class="sh">' + (e ? 'Modifica' : 'Nuovo il ' + AG.sel.split('-').reverse().join('/')) + '</h2>' +
+    '<div class="agseg"><button type="button" id="ag-ka" aria-pressed="true">Appuntamento</button><button type="button" id="ag-kn" aria-pressed="false">Nota</button></div>' +
+    '<label class="lb" for="ag-t">Titolo</label><input id="ag-t" class="in" placeholder="Es. Sopralluogo Bianchi" autocomplete="off">' +
+    '<div class="g2"><div><label class="lb" for="ag-d">Giorno</label><input id="ag-d" class="in" type="date"></div><div id="ag-hw"><label class="lb" for="ag-h">Ora</label><input id="ag-h" class="in" type="time"></div></div>' +
+    '<label class="lb" for="ag-c">Cliente (facoltativo)</label><select id="ag-c" class="in"></select>' +
+    '<label class="lb" for="ag-n">Note</label><textarea id="ag-n" class="in" rows="2" placeholder="Cosa devi ricordarti"></textarea>' +
+    '<div class="btnrow" style="margin-top:16px"><button class="btn pri" id="ag-ok" style="flex:1">Salva</button>' + (e ? '<button class="btn danger" id="ag-del">Elimina</button>' : '') + '<button class="btn" data-x="close">Annulla</button></div>', function (sh) {
+    function setK(k) { kind = k; $('#ag-ka', sh).setAttribute('aria-pressed', k === 'app'); $('#ag-kn', sh).setAttribute('aria-pressed', k === 'nota'); $('#ag-hw', sh).hidden = k === 'nota'; }
+    $('#ag-c', sh).innerHTML = '<option value="">Nessun cliente</option>' + S.clienti.slice().sort(function (a, b) { return norm(a.nome) < norm(b.nome) ? -1 : 1; }).map(function (c) { return '<option value="' + esc(c.id) + '"' + (e && e.cl === c.id ? ' selected' : '') + '>' + esc(c.nome) + '</option>'; }).join('');
+    $('#ag-t', sh).value = e ? e.title : ''; $('#ag-d', sh).value = e ? e.d : AG.sel; $('#ag-h', sh).value = e ? (e.t || '') : '09:00'; $('#ag-n', sh).value = e ? (e.txt || '') : '';
+    setK(kind);
+    $('#ag-ka', sh).addEventListener('click', function () { setK('app'); }); $('#ag-kn', sh).addEventListener('click', function () { setK('nota'); });
+    $('#ag-ok', sh).addEventListener('click', async function () {
+      var t = $('#ag-t', sh).value.trim(); if (!t) { $('#ag-t', sh).focus(); toast('Scrivi un titolo'); return; }
+      var o = { d: $('#ag-d', sh).value || AG.sel, t: kind === 'app' ? $('#ag-h', sh).value : '', k: kind, title: t, cl: $('#ag-c', sh).value, txt: $('#ag-n', sh).value.trim() };
+      if (!S.agenda) S.agenda = [];
+      if (e) Object.assign(e, o); else { o.id = uid(); S.agenda.push(o); }
+      var q = o.d.split('-'); AG.sel = o.d; AG.y = +q[0]; AG.m = +q[1] - 1;
+      closeSheet(true); await agSave(); render(); toast('Salvato');
+    });
+    var dl = $('#ag-del', sh); if (dl) twoTap(dl, 'Tocca ancora per eliminare', async function () { S.agenda = S.agenda.filter(function (x) { return x !== e; }); closeSheet(true); await agSave(); render(); toast('Eliminato'); });
+    if (!e) setTimeout(function () { $('#ag-t', sh).focus(); }, 60);
+  });
+}
+function senzaPrev() {
+  var out = [];
+  S.clienti.forEach(function (c) {
+    var rl = rilieviDi(c.id).filter(function (r) { return r.tipo !== 'lavagna' || true; }); if (!rl.length) return;
+    var pl = S.preventivi.filter(function (p) { return p.clienteId === c.id; });
+    var da = rl.filter(function (r) { return !pl.some(function (p) { return (p.creatoIl || 0) >= (r.creatoIl || 0) || (p.righe || []).some(function (x) { return x.rid === r.id; }); }); });
+    if (da.length) out.push({ c: c, n: da.length });
+  });
+  return out;
+}
+function sheetSenzaPrev() {
+  var l = senzaPrev();
+  openSheet('<h2 class="sh">Rilievi senza preventivo</h2><p class="muted" style="margin:6px 0 12px">Tocca un cliente per aprirlo e fare il preventivo.</p><div class="group">' +
+    (l.map(function (x) { return '<button class="row" data-mapcli="' + esc(x.c.id) + '"><div style="min-width:0"><div class="nm">' + esc(x.c.nome) + '</div><div class="ad">' + (x.n === 1 ? '1 rilievo' : x.n + ' rilievi') + '</div></div>' + ICON_NEXT + '</button>'; }).join('') || '<p class="muted" style="padding:14px;margin:0">Nessuno: sono tutti a posto.</p>') +
+    '</div><div class="btnrow"><button class="btn" data-x="close">Chiudi</button></div>');
+}
 function unsentN() { return S.preventivi.filter(function (p) { return !p.inviatoIl; }).length; }
 var ICON_DOC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
 var ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 function viewHome() {
-  var n = unsentN(), rec = S.clienti.slice().sort(function (a, b) { return (b.aggiornatoIl || b.creatoIl || 0) - (a.aggiornatoIl || a.creatoIl || 0); }).slice(0, 8);
+  var n = unsentN(), sp = senzaPrev(), rec = S.clienti.slice().sort(function (a, b) { return (b.aggiornatoIl || b.creatoIl || 0) - (a.aggiornatoIl || a.creatoIl || 0); }).slice(0, 8);
   app.innerHTML = '<main class="wrap home">' +
     (memMode ? '<div class="banner">Il salvataggio su questo dispositivo non è disponibile: i dati si perdono alla chiusura della pagina.</div>' : '') +
     '<div class="co">' + (S.home.logo ? '<img class="logo-h" src="' + S.home.logo + '" alt="Logo">' : '') +
     '<h1 class="h">' + esc(homeTitolo()) + '</h1>' + (homeDati() ? '<p class="sub dati" style="cursor:default;margin-bottom:0">' + esc(homeDati()) + '</p>' : '') + '</div>' +
     '<button class="bigbtn" data-act="homenewril"><span class="pl">' + ICON_PLUS + '</span><span><b>Nuovo rilievo</b><i>Scegli il cliente o creane uno nuovo</i></span></button>' +
+    calHtml() +
     (n ? '<button class="alertc" data-nav="preventivi"><span class="nb">' + ICON_DOC + '</span><span class="tx"><b>' + (n === 1 ? '1 preventivo non ancora inviato' : n + ' preventivi non ancora inviati') + '</b><i>Aprili e controlla quelli da mandare.</i></span>' + ICON_NEXT + '</button>' : '') +
+    (sp.length ? '<button class="alertc" data-act="senzaprev"><span class="nb">' + ICON_DOC + '</span><span class="tx"><b>' + (sp.length === 1 ? '1 cliente con rilievi senza preventivo' : sp.length + ' clienti con rilievi senza preventivo') + '</b><i>Hai preso le misure ma manca il preventivo.</i></span>' + ICON_NEXT + '</button>' : '') +
     (rec.length ? '<h2 class="sec" style="margin-top:26px">Ultimi clienti</h2><div class="hs">' + rec.map(function (c) {
       var k = rilieviDi(c.id).length;
       return '<button class="rc" data-cid="' + c.id + '"><div class="t">' + esc(c.nome) + '</div><div class="s">' + esc(c.indirizzo || c.telefono || ' ') + '</div><span class="g">' + (k === 1 ? '1 rilievo' : k + ' rilievi') + '</span></button>';
@@ -3597,6 +3705,11 @@ app.addEventListener('click', async function (e) {
       render(); break;
     case 'edithome': sheetHome(); break;
     case 'homenewril': sheetPickCliente(); break;
+    case 'senzaprev': sheetSenzaPrev(); break;
+    case 'agadd': sheetAg(null); break;
+    case 'agedit': sheetAg(t.dataset.id); break;
+    case 'calday': agInit(); AG.sel = t.dataset.d; render(); break;
+    case 'calm': agInit(); AG.m += +t.dataset.v; if (AG.m < 0) { AG.m = 11; AG.y--; } if (AG.m > 11) { AG.m = 0; AG.y++; } render(); break;
     case 'mapretry': render(); break;
     case 'psent': if (S.prev) { S.prev.inviatoIl = S.prev.inviatoIl ? 0 : Date.now(); savePrev(); render(); } break;
     case 'newlist': sheetNewListino(); break;
