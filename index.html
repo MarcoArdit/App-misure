@@ -595,7 +595,7 @@ async function dbDel(s, id) {
 }
 
 /* ---------- Sincronizzazione online (Supabase): stessi dati su telefono e computer ---------- */
-var APP_VER = 'v59';
+var APP_VER = 'v60';
 var SB = { url: 'https://hscotybcbtvvignhyyzb.supabase.co', key: 'sb_publishable_hud_y8DUmgxrHt5ohdP-ug_1zokOiNr' };
 var SYNC_STORES = ['clienti', 'rilievi', 'foto', 'listini', 'pdf', 'preventivi', 'impostazioni'];
 var syncSt = { busy: false, ts: 0, err: '', again: false }, syncTm = null;
@@ -3498,6 +3498,7 @@ function viewPreventivo() {
     '<main class="wrap">' +
     '<dl class="dl"><dt>Cliente</dt><dd>' + esc(c ? c.nome : '—') + '</dd>' + (c && c.indirizzo ? '<dt>Indirizzo</dt><dd>' + esc(c.indirizzo) + '</dd>' : '') + '<dt>Data</dt><dd>' + fmtDate(p.creatoIl) + '</dd></dl>' +
     '<div class="sentbox"><div style="flex:1;min-width:0"><b>' + (p.inviatoIl ? 'Inviato al cliente' : 'Non ancora inviato') + '</b>' + (p.inviatoIl ? '<div class="muted" style="font-size:13px">il ' + fmtDate(p.inviatoIl) + '</div>' : '') + '</div><button type="button" class="btn' + (p.inviatoIl ? '' : ' pri') + '" data-act="psent" style="min-height:44px">' + (p.inviatoIl ? 'Annulla' : 'Segna come inviato') + '</button></div>' +
+    '<button type="button" class="btn" data-act="podt" style="width:100%;min-height:48px;margin-top:10px">Esporta modificabile (.odt)</button>' +
     '<div class="pickcard">' + catPickerHtml() + '</div>' +
     '<div id="prows" style="margin-top:14px">' + prevTabelleHtml() + '</div>' +
     '<div class="btnrow"><button class="btn" data-act="plink">Aggiungi un rilievo</button><button class="btn" data-act="paddtab">Nuova soluzione (alternativa)</button></div>' +
@@ -3749,6 +3750,104 @@ async function anteprimaPreventivo() {
     box.innerHTML = '<iframe src="' + ov._u + '" style="width:100%;height:100%;border:0;background:#fff"></iframe>';
   }
 }
+/* ---------- Preventivo modificabile (.odt): si apre in Collabora Office, LibreOffice, OpenOffice ---------- */
+var CRC_T = null;
+function crc32(u8) { if (!CRC_T) { CRC_T = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } } var c2 = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c2 = CRC_T[(c2 ^ u8[i]) & 255] ^ (c2 >>> 8); return (c2 ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) {
+  var enc = new TextEncoder(), parts = [], cd = [], off = 0;
+  function u16(v) { return [v & 255, (v >> 8) & 255]; } function u32(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255]; }
+  files.forEach(function (f) {
+    var nm = enc.encode(f.name), d = typeof f.data === 'string' ? enc.encode(f.data) : f.data, cr = crc32(d);
+    var lh = new Uint8Array([0x50, 0x4b, 3, 4].concat(u16(20), u16(0x800), u16(0), u16(0), u16(0x21), u32(cr), u32(d.length), u32(d.length), u16(nm.length), u16(0)));
+    parts.push(lh, nm, d);
+    cd.push(new Uint8Array([0x50, 0x4b, 1, 2].concat(u16(20), u16(20), u16(0x800), u16(0), u16(0), u16(0x21), u32(cr), u32(d.length), u32(d.length), u16(nm.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), nm);
+    off += lh.length + nm.length + d.length;
+  });
+  var cdLen = cd.reduce(function (a, x) { return a + x.length; }, 0), n = files.length;
+  var end = new Uint8Array([0x50, 0x4b, 5, 6].concat(u16(0), u16(0), u16(n), u16(n), u32(cdLen), u32(off), u16(0)));
+  return new Blob(parts.concat(cd, [end]), { type: 'application/vnd.oasis.opendocument.text' });
+}
+function xe(t) { return String(t == null ? '' : t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function odP(t, st) { return '<text:p text:style-name="' + (st || 'P') + '">' + String(t == null ? '' : t).split('\n').map(function (l) { return xe(l).replace(/ {2,}/g, function (m) { return ' <text:s text:c="' + (m.length - 1) + '"/>'; }); }).join('<text:line-break/>') + '</text:p>'; }
+function odCell(inner, st) { return '<table:table-cell table:style-name="' + (st || 'Cn') + '" office:value-type="string">' + (inner || '<text:p text:style-name="P"/>') + '</table:table-cell>'; }
+async function creaOdtPreventivo(p) {
+  var c = clienteDi(p.clienteId) || { nome: '' }, body = '', files = [], logo = null;
+  try { var ls = S.home.logo === undefined ? DEFAULT_LOGO : S.home.logo; if (ls && /^data:image\/png/.test(ls)) logo = dataUrlBytes(ls); } catch (e) { logo = null; }
+  var logoDim = null;
+  if (logo) { try { var dv = new DataView(logo.buffer, logo.byteOffset, logo.byteLength); var iw = dv.getUint32(16), ih = dv.getUint32(20), lh = 1.7, lw = iw * lh / ih; if (lw > 7.8) { lw = 7.8; lh = ih * lw / iw; } logoDim = [lw, lh]; } catch (e) { logo = null; } }
+  if (logo && logoDim) { body += '<text:p text:style-name="P"><draw:frame draw:style-name="fr1" draw:name="Logo" text:anchor-type="as-char" svg:width="' + logoDim[0].toFixed(2) + 'cm" svg:height="' + logoDim[1].toFixed(2) + 'cm"><draw:image xlink:href="Pictures/logo.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame></text:p>'; }
+  body += odP('', 'P');
+  aziendaTesto().split('\n').forEach(function (r) { if (r.trim()) body += odP(r, 'Pa'); });
+  body += odP('SPETT.LE', 'Psp') + odP(String(c.nome).toUpperCase(), 'Pcl') + odP(fmtDataTesto(p.creatoIl), 'P') + odP('PREVENTIVO', 'Pt');
+  function table(rows) {
+    return '<table:table table:name="T' + (Math.random() * 1e6 | 0) + '" table:style-name="Tab"><table:table-column table:style-name="Ca"/><table:table-column table:style-name="Cb"/><table:table-column table:style-name="Cc"/><table:table-column table:style-name="Cd"/>' + rows + '</table:table>';
+  }
+  var tl = tabList(p), nb = 0;
+  tl.forEach(function (n, ti) {
+    var righe = p.righe.filter(function (r) { return (Number(r.tab) || 1) === n; }), rows = '';
+    var tit = (p.tabTit && p.tabTit[n]) || (tl.length > 1 ? 'SOLUZIONE ' + n : '');
+    rows += '<table:table-header-rows><table:table-row>' + odCell(odP(tit || 'DESCRIZIONE', 'Ph'), 'Ch') + odCell(odP('Q.TA’', 'Ph'), 'Ch') + odCell(odP('MISURE', 'Ph'), 'Ch') + odCell(odP('PREZZO', 'Ph'), 'Ch') + '</table:table-row></table:table-header-rows>';
+    var tot = 0, i = 0, first = true;
+    while (i < righe.length) {
+      var r = righe[i]; if (r.sub) { i++; continue; }
+      var blk = [r]; i++;
+      while (i < righe.length && righe[i].sub && righe[i].pid === r.id) { blk.push(righe[i]); i++; }
+      var desc = espandiDesc(r.desc || '').text, line = !first && !r.noLine ? 'Cl' : 'Cn';
+      first = false;
+      var heads = (!r.mag && r.head0 && r.head0.trim()) ? [r.head0] : [];
+      var lines = [];
+      if (heads.length) lines.push({ misure: heads[0], head: true });
+      blk.forEach(function (m, bi) {
+        var isHead = m.head !== undefined, dv = (bi === 0 && !r.mag ? r.dove : m.dove) || '';
+        if (r.mag && bi === 0) { var cm2 = rigaCalc(m, p); tot += cm2.tot; lines.push({ prezzo: eurLayout(cm2.tot), lab: r.magLabel !== '' ? String(r.magLabel === undefined || r.magLabel === 'AUMENTO' ? 'Aumento' : r.magLabel) : '' }); }
+        else if (isHead) { if (m.head) lines.push({ misure: m.head, head: true }); }
+        else { var cc = rigaCalc(m, p); tot += cc.tot; lines.push({ qta: (m.qta !== undefined && m.qta !== '' && m.qta !== null) ? String(m.qta).replace('.', ',') : '', misure: misureTesto(m) + (dv ? '\n' + dv : ''), prezzo: eurLayout(cc.tot) }); }
+      });
+      if (!lines.length) lines.push({});
+      lines.forEach(function (ln, k) {
+        var st = k === 0 ? line : 'Cn';
+        rows += '<table:table-row>' + odCell(k === 0 ? odP(desc, 'P') : '', st) + odCell(ln.qta ? odP(ln.qta, 'P') : '', st) + odCell(ln.misure ? odP(ln.misure, ln.head ? 'Pb' : 'P') : '', st) + odCell(ln.prezzo ? odP((ln.lab ? ln.lab + '  ' : '') + ln.prezzo, 'P') : '', st) + '</table:table-row>';
+      });
+    }
+    if (p.tabTotShow && p.tabTotShow[n]) rows += '<table:table-row>' + odCell('', 'Cn') + odCell('', 'Cn') + odCell(odP('Totale', 'Pr'), 'Cn') + odCell(odP(eurLayout(tot), 'Pb'), 'Cn') + '</table:table-row>';
+    body += table(rows) + odP('', 'P');
+  });
+  if (p.note && p.note.trim()) body += odP(p.note, 'P') + odP('', 'P');
+  var cl = condLine(p), ft = (cl ? '**' + cl + '\n\n' : '') + footerTesto(p);
+  ft.split('\n').forEach(function (raw) { var bold = raw.indexOf('**') === 0, l = bold ? raw.slice(2) : raw; body += odP(l, bold ? 'Pb' : 'P'); });
+  var NS = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"';
+  var para = function (n, extra, tp) { return '<style:style style:name="' + n + '" style:family="paragraph"><style:paragraph-properties' + (/margin-top/.test(extra || '') ? '' : ' fo:margin-top="0cm"') + (/margin-bottom/.test(extra || '') ? '' : ' fo:margin-bottom="0.08cm"') + (extra || '') + '/><style:text-properties ' + (tp || '') + '/></style:style>'; };
+  var auto = para('P', '', 'fo:font-size="10pt"') + para('Pa', ' fo:margin-bottom="0.02cm"', 'fo:font-size="9.5pt"') + para('Psp', ' fo:text-align="end" fo:margin-top="0.3cm"', 'fo:font-size="10pt" fo:font-weight="bold" fo:color="#0A73C4" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"') +
+    para('Pcl', ' fo:text-align="end" fo:margin-bottom="0.5cm"', 'fo:font-size="9.5pt"') + para('Pt', ' fo:margin-top="0.4cm" fo:margin-bottom="0.5cm"', 'fo:font-size="12.5pt" fo:font-weight="bold" fo:color="#0A73C4"') +
+    para('Ph', '', 'fo:font-size="8pt"') + para('Pb', '', 'fo:font-size="10pt" fo:font-weight="bold"') + para('Pr', ' fo:text-align="end"', 'fo:font-size="10pt"') +
+    '<style:style style:name="fr1" style:family="graphic"><style:graphic-properties style:wrap="none" style:vertical-pos="top" style:horizontal-pos="left"/></style:style>' +
+    '<style:style style:name="Tab" style:family="table"><style:table-properties style:width="17cm" table:align="left"/></style:style>' +
+    ['a:7.2cm', 'b:1.4cm', 'c:4.2cm', 'd:4.2cm'].map(function (x) { return '<style:style style:name="C' + x.split(':')[0] + '" style:family="table-column"><style:table-column-properties style:column-width="' + x.split(':')[1] + '"/></style:style>'; }).join('') +
+    '<style:style style:name="Cn" style:family="table-cell"><style:table-cell-properties fo:padding="0.08cm" fo:border="none"/></style:style>' +
+    '<style:style style:name="Cl" style:family="table-cell"><style:table-cell-properties fo:padding="0.08cm" fo:padding-top="0.25cm" fo:border-left="none" fo:border-right="none" fo:border-bottom="none" fo:border-top="0.5pt solid #000000"/></style:style>' +
+    '<style:style style:name="Ch" style:family="table-cell"><style:table-cell-properties fo:padding="0.08cm" fo:border-left="none" fo:border-right="none" fo:border-top="none" fo:border-bottom="0.7pt solid #000000"/></style:style>';
+  var content = '<?xml version="1.0" encoding="UTF-8"?><office:document-content ' + NS + ' office:version="1.2"><office:automatic-styles>' + auto + '</office:automatic-styles><office:body><office:text>' + body + '</office:text></office:body></office:document-content>';
+  var styles = '<?xml version="1.0" encoding="UTF-8"?><office:document-styles ' + NS + ' office:version="1.2"><office:styles><style:default-style style:family="paragraph"><style:text-properties style:font-name="Arial" fo:font-size="10pt" fo:language="it" fo:country="IT"/></style:default-style></office:styles><office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="1.8cm" fo:margin-bottom="1.8cm" fo:margin-left="2cm" fo:margin-right="2cm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles></office:document-styles>';
+  var fonts = '<office:font-face-decls><style:font-face style:name="Arial" svg:font-family="Arial"/></office:font-face-decls>';
+  styles = styles.replace('<office:styles>', fonts + '<office:styles>');
+  var manifest = '<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:version="1.2" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>' + (logo ? '<manifest:file-entry manifest:full-path="Pictures/logo.png" manifest:media-type="image/png"/>' : '') + '</manifest:manifest>';
+  files.push({ name: 'mimetype', data: 'application/vnd.oasis.opendocument.text' }, { name: 'META-INF/manifest.xml', data: manifest }, { name: 'content.xml', data: content }, { name: 'styles.xml', data: styles });
+  if (logo) files.push({ name: 'Pictures/logo.png', data: logo });
+  return zipStore(files);
+}
+async function esportaModificabile() {
+  var p = S.prev; await savePrev();
+  var c = clienteDi(p.clienteId), nome = 'preventivo-' + String(p.numero).replace('/', '-') + '-' + slug(c ? c.nome : '') + '.odt', blob;
+  try { blob = await creaOdtPreventivo(p); } catch (e) { toast('Non sono riuscito a creare il file modificabile.'); return; }
+  var tocco = (navigator.maxTouchPoints || 0) > 1 && !/Windows/i.test(navigator.userAgent);
+  try {
+    var f = new File([blob], nome, { type: 'application/vnd.oasis.opendocument.text' });
+    if (tocco && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: nome }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  var dl = await getDl(); if (!dl) { toast('Il salvataggio di file non è disponibile qui.'); return; }
+  await dl.save({ filename: nome, data: blob });
+  toast('File modificabile pronto: aprilo con LibreOffice, OpenOffice o Collabora.', 6000);
+}
 async function esportaPreventivo() {
   var p = S.prev; await savePrev();
   var dl = await getDl();
@@ -3906,6 +4005,7 @@ app.addEventListener('click', async function (e) {
       }
       break;
     case 'pexport': await esportaPreventivo(); break;
+    case 'podt': await esportaModificabile(); break;
     case 'pprev': await anteprimaPreventivo(); break;
     case 'pviewlist':
       await savePrev();
